@@ -570,15 +570,9 @@ export default function ContentPage() {
                                 <input type="text" value={contactData.phone2 || ""} onChange={e => updateField("phone2", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
                               </div>
                             </div>
-                            <div className="grid grid-cols-2 gap-4">
-                              <div className="space-y-2">
-                                <label className="text-xs font-bold text-muted-foreground">Email 1 (Dr. Deepak Kelkar)</label>
-                                <input type="email" value={contactData.email1 || "dkdeepakkelkar736@gmail.com"} onChange={e => updateField("email1", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
-                              </div>
-                              <div className="space-y-2">
-                                <label className="text-xs font-bold text-muted-foreground">Email 2 (Dr. Anand Kelkar)</label>
-                                <input type="email" value={contactData.email2 || "kelkar_anand@hotmail.com"} onChange={e => updateField("email2", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
-                              </div>
+                            <div className="space-y-2">
+                              <label className="text-xs font-bold text-muted-foreground">Email (Dr. Deepak Kelkar)</label>
+                              <input type="email" value={contactData.email1 || "dkdeepakkelkar736@gmail.com"} onChange={e => updateField("email1", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
@@ -844,15 +838,9 @@ export default function ContentPage() {
                                 <input type="text" value={contactData.phone2 || ""} onChange={e => updateField("phone2", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
                               </div>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              <div className="space-y-2">
-                                <label className="text-xs font-bold text-muted-foreground">Email 1 (Dr. Deepak Kelkar)</label>
-                                <input type="email" value={contactData.email1 || "dkdeepakkelkar736@gmail.com"} onChange={e => updateField("email1", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
-                              </div>
-                              <div className="space-y-2">
-                                <label className="text-xs font-bold text-muted-foreground">Email 2 (Dr. Anand Kelkar)</label>
-                                <input type="email" value={contactData.email2 || "kelkar_anand@hotmail.com"} onChange={e => updateField("email2", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
-                              </div>
+                            <div className="space-y-2">
+                              <label className="text-xs font-bold text-muted-foreground">Email (Dr. Deepak Kelkar)</label>
+                              <input type="email" value={contactData.email1 || "dkdeepakkelkar736@gmail.com"} onChange={e => updateField("email1", e.target.value)} className="w-full h-10 px-3 rounded-xl border border-border bg-background outline-none" />
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                               <div className="space-y-2">

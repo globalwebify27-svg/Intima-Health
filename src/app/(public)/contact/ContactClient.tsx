@@ -170,7 +170,7 @@ export default function ContactClient({ initialContent }: ContactClientProps) {
                       <Mail className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-lg mb-1">Email Addresses</h4>
+                      <h4 className="font-semibold text-lg mb-1">Email Address</h4>
                       <p className="text-muted-foreground text-sm mb-1">Appointments &amp; Direct Consultation</p>
                       <div className="flex flex-col gap-1.5 mt-2">
                         <a 
@@ -178,12 +178,6 @@ export default function ContactClient({ initialContent }: ContactClientProps) {
                           className="text-primary font-medium hover:underline text-base break-all"
                         >
                           {data.email1 || "dkdeepakkelkar736@gmail.com"}
-                        </a>
-                        <a 
-                          href={`mailto:${data.email2 || "kelkar_anand@hotmail.com"}`} 
-                          className="text-primary font-medium hover:underline text-base break-all"
-                        >
-                          {data.email2 || "kelkar_anand@hotmail.com"}
                         </a>
                       </div>
                     </div>

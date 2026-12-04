@@ -56,9 +56,6 @@ export function Footer() {
                   </a>
                 </p>
                 <p>
-                  <strong>Consultation Hours:</strong> 10 AM to 6 PM
-                </p>
-                <p>
                   <strong>Email:</strong>{" "}
                   <a href="mailto:kelkarmanashealthcare@gmail.com" className="underline hover:text-white transition-colors">
                     kelkarmanashealthcare@gmail.com
