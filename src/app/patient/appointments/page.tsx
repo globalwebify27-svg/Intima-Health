@@ -48,7 +48,7 @@ function PayAppointmentButton({
       size={size}
       disabled={loading}
       onClick={handlePay}
-      className={`rounded-lg font-bold transition-all text-xs flex items-center gap-1.5 ${colorStyles} ${className}`}
+      className={`rounded-lg font-bold transition-all text-xs hidden items-center gap-1.5 ${colorStyles} ${className}`}
     >
       {loading ? (
         <>
@@ -163,11 +163,11 @@ const columns: ColumnDef<Appointment>[] = [
       return (
         <Badge 
           variant="destructive"
-          className="cursor-pointer hover:bg-destructive/85 flex w-fit items-center gap-1.5 transition-colors font-semibold"
-          onClick={handlePayPending}
-          title="Click to Pay Now"
+          className="flex w-fit items-center gap-1.5 font-semibold"
+          // onClick={handlePayPending}
+          title="Pay at Clinic"
         >
-          Pending (₹{Number(feeAmount).toLocaleString("en-IN")}) <CreditCard className="w-3 h-3 opacity-80" />
+          Pending (₹{Number(feeAmount).toLocaleString("en-IN")})
         </Badge>
       );
     }

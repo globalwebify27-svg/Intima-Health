@@ -176,12 +176,20 @@ export function UpcomingAppointmentsSlider({
                   );
                 })()
               ) : (
-                <Button 
-                  onClick={() => handlePayAppointment(upcomingApt._id, upcomingApt.feeAmount || 1200, upcomingApt.entityType)} 
-                  className="w-full rounded-xl h-11 font-bold mt-6 bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-500/10"
-                >
-                  Pay Consultation Fee (₹{typeof upcomingApt.feeAmount === 'number' ? upcomingApt.feeAmount.toLocaleString() : "Error - Missing Fee"})
-                </Button>
+                <>
+                  <Button 
+                    onClick={() => handlePayAppointment(upcomingApt._id, upcomingApt.feeAmount || 1200, upcomingApt.entityType)} 
+                    className="hidden w-full rounded-xl h-11 font-bold mt-6 bg-amber-600 hover:bg-amber-700 text-white shadow-md shadow-amber-500/10"
+                  >
+                    Pay Consultation Fee (₹{typeof upcomingApt.feeAmount === 'number' ? upcomingApt.feeAmount.toLocaleString() : "Error - Missing Fee"})
+                  </Button>
+                  <Button 
+                    onClick={() => window.location.href = "/patient/appointments"} 
+                    className="w-full rounded-xl h-11 font-bold mt-6 shadow-md shadow-primary/10 hover:shadow-primary/20"
+                  >
+                    View Appointment Details
+                  </Button>
+                </>
               )}
             </motion.div>
           );

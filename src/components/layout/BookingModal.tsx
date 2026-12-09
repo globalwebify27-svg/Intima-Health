@@ -3,14 +3,14 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  CheckCircle2, 
-  ChevronRight, 
-  ChevronLeft, 
-  Video, 
-  FlaskConical, 
-  HeartHandshake, 
-  Calendar as CalendarIcon, 
+import {
+  CheckCircle2,
+  ChevronRight,
+  ChevronLeft,
+  Video,
+  FlaskConical,
+  HeartHandshake,
+  Calendar as CalendarIcon,
   Clock,
   ShieldCheck,
   CreditCard,
@@ -78,7 +78,7 @@ export function BookingModal() {
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [loggedInUser, setLoggedInUser] = useState<any>(null);
-  
+
   const [doctorsList, setDoctorsList] = useState<Doctor[]>([]);
   const [loadingDocs, setLoadingDocs] = useState(false);
   const [clinicsList, setClinicsList] = useState<any[]>([]);
@@ -101,7 +101,7 @@ export function BookingModal() {
     email: "",
     phone: "",
     dob: "",
-    paymentMethod: "Online",
+    paymentMethod: "Cash",
     // payment card mock fields
     cardName: "",
     cardNumber: "",
@@ -144,7 +144,7 @@ export function BookingModal() {
     } else {
       // Fetch services
       fetchServices();
-      
+
       if (prefilledData) {
         setFormData(prev => ({
           ...prev,
@@ -340,11 +340,11 @@ export function BookingModal() {
       const now = new Date();
       // Get current local date in YYYY-MM-DD format
       const localDate = new Date(now.getTime() - (now.getTimezoneOffset() * 60000)).toISOString().split('T')[0];
-      
+
       if (formData.date === localDate) {
         const currentTimeInMinutes = now.getHours() * 60 + now.getMinutes();
         const bufferMinutes = 15; // 15-minute buffer for doctor appointments
-        
+
         availableSlots = availableSlots.filter(s => {
           const [hours, minutes] = s.start.split(':').map(Number);
           const slotTimeInMinutes = hours * 60 + minutes;
@@ -503,13 +503,13 @@ export function BookingModal() {
         const { paymentUrl } = await initiateHdfcCheckout(
           bookingData.pendingBooking
             ? {
-                entityType: "appointment_booking",
-                pendingBooking: bookingData.pendingBooking,
-              }
+              entityType: "appointment_booking",
+              pendingBooking: bookingData.pendingBooking,
+            }
             : {
-                entityType: "appointment",
-                entityId: bookingData.data._id,
-              }
+              entityType: "appointment",
+              entityId: bookingData.data._id,
+            }
         );
 
         if (typeof window !== "undefined") window.dispatchEvent(new Event("refresh-dashboard"));
@@ -548,10 +548,10 @@ export function BookingModal() {
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="text-xl md:text-2xl font-bold font-serif text-foreground">
-                    {isWalkIn 
-                      ? "Book Walk-in Appointment" 
-                      : isOnline 
-                        ? "Book Online Appointment" 
+                    {isWalkIn
+                      ? "Book Walk-in Appointment"
+                      : isOnline
+                        ? "Book Online Appointment"
                         : "Book Appointment"}
                   </h2>
                   {isWalkIn && (
@@ -566,14 +566,14 @@ export function BookingModal() {
                   )}
                 </div>
                 <p className="text-[10px] md:text-xs text-muted-foreground mt-1">
-                  {isWalkIn 
-                    ? "Schedule an in-person physical consultation at our clinic" 
-                    : isOnline 
-                      ? "Confidential, 15-min video consultation with a verified specialist" 
+                  {isWalkIn
+                    ? "Schedule an in-person physical consultation at our clinic"
+                    : isOnline
+                      ? "Confidential, 15-min video consultation with a verified specialist"
                       : "Multi-step clinic checkout wizard"}
                 </p>
               </div>
-              <button 
+              <button
                 onClick={closeBooking}
                 className="p-2 md:p-2.5 rounded-full bg-muted/60 text-muted-foreground hover:bg-muted transition-colors cursor-pointer"
               >
@@ -587,9 +587,8 @@ export function BookingModal() {
                 const isActive = step >= index + 1;
                 return (
                   <div key={name} className="flex items-center gap-1.5 shrink-0">
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[9px] ${
-                      isActive ? "bg-primary border-primary text-white" : "border-border"
-                    }`}>
+                    <span className={`w-5 h-5 rounded-full flex items-center justify-center border text-[9px] ${isActive ? "bg-primary border-primary text-white" : "border-border"
+                      }`}>
                       {index + 1}
                     </span>
                     <span className={isActive ? "text-primary" : ""}>{name}</span>
@@ -601,14 +600,14 @@ export function BookingModal() {
 
             {/* Progress indicators - Mobile */}
             <div className="md:hidden shrink-0 px-4 sm:px-5 py-3 flex items-center justify-between border-b border-border/50 bg-muted/20">
-               <div className="text-xs font-bold text-foreground">
-                 Step {step} of {stepsList.length}: <span className="text-primary">{stepsList[step - 1]}</span>
-               </div>
-               <div className="flex gap-1">
-                 {stepsList.map((_, i) => (
-                   <div key={i} className={`h-1.5 w-1.5 rounded-full ${step >= i + 1 ? "bg-primary" : "bg-muted-foreground/30"}`} />
-                 ))}
-               </div>
+              <div className="text-xs font-bold text-foreground">
+                Step {step} of {stepsList.length}: <span className="text-primary">{stepsList[step - 1]}</span>
+              </div>
+              <div className="flex gap-1">
+                {stepsList.map((_, i) => (
+                  <div key={i} className={`h-1.5 w-1.5 rounded-full ${step >= i + 1 ? "bg-primary" : "bg-muted-foreground/30"}`} />
+                ))}
+              </div>
             </div>
 
             {/* Content area */}
@@ -638,19 +637,18 @@ export function BookingModal() {
                     ) : (
                       services.filter(s => s.status === "Active" && s.type !== "Therapy").map((service) => {
                         const Icon = getServiceIcon(service.icon);
+                        const isOnlineService = service.name?.toLowerCase().includes("online");
                         return (
                           <button
                             key={service._id}
                             onClick={() => updateForm('service', service._id)}
-                            className={`w-full flex items-center p-4 rounded-2xl border text-left transition-all ${
-                              formData.service === service._id 
-                                ? "border-primary bg-primary/5 shadow-sm" 
-                                : "border-border hover:border-primary/40 hover:bg-muted"
-                            }`}
+                            className={`w-full ${isOnlineService ? "hidden" : "flex"} items-center p-4 rounded-2xl border text-left transition-all ${formData.service === service._id
+                              ? "border-primary bg-primary/5 shadow-sm"
+                              : "border-border hover:border-primary/40 hover:bg-muted"
+                              }`}
                           >
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 mr-4 ${
-                              formData.service === service._id ? "bg-primary text-white" : "bg-muted text-foreground"
-                            }`}>
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 mr-4 ${formData.service === service._id ? "bg-primary text-white" : "bg-muted text-foreground"
+                              }`}>
                               <Icon className="w-5 h-5" />
                             </div>
                             <div className="flex-1">
@@ -695,13 +693,12 @@ export function BookingModal() {
                               key={city.id}
                               onClick={() => !isLocked && updateForm('city', city.id)}
                               disabled={!!isLocked}
-                              className={`flex flex-col items-center text-center p-3 sm:p-5 rounded-2xl border transition-all ${
-                                formData.city === city.id 
-                                  ? "border-primary bg-primary/5 shadow-sm" 
-                                  : isLocked 
-                                    ? "border-border/50 opacity-50 cursor-not-allowed grayscale"
-                                    : "border-border hover:border-primary/40 hover:bg-muted"
-                              }`}
+                              className={`flex flex-col items-center text-center p-3 sm:p-5 rounded-2xl border transition-all ${formData.city === city.id
+                                ? "border-primary bg-primary/5 shadow-sm"
+                                : isLocked
+                                  ? "border-border/50 opacity-50 cursor-not-allowed grayscale"
+                                  : "border-border hover:border-primary/40 hover:bg-muted"
+                                }`}
                             >
                               <MapPin className={`w-5 h-5 sm:w-6 sm:h-6 mb-2 sm:mb-3 ${formData.city === city.id ? "text-primary" : "text-muted-foreground"}`} />
                               <h4 className="text-sm font-bold mb-1">{city.name}</h4>
@@ -754,13 +751,12 @@ export function BookingModal() {
                               }
                             }}
                             disabled={!!isLocked}
-                            className={`w-full flex items-start gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl border text-left transition-all ${
-                              formData.clinic === clinic._id 
-                                ? "border-primary bg-primary/5 shadow-sm" 
-                                : isLocked
-                                  ? "border-border/50 opacity-50 cursor-not-allowed grayscale"
-                                  : "border-border hover:border-primary/40 hover:bg-muted"
-                            }`}
+                            className={`w-full flex items-start gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl border text-left transition-all ${formData.clinic === clinic._id
+                              ? "border-primary bg-primary/5 shadow-sm"
+                              : isLocked
+                                ? "border-border/50 opacity-50 cursor-not-allowed grayscale"
+                                : "border-border hover:border-primary/40 hover:bg-muted"
+                              }`}
                           >
                             <Building2 className={`w-5 h-5 mt-0.5 shrink-0 ${formData.clinic === clinic._id ? "text-primary" : "text-muted-foreground"}`} />
                             <div className="flex-1 min-w-0">
@@ -803,13 +799,12 @@ export function BookingModal() {
                             key={doc._id}
                             onClick={() => !isLocked && updateForm('doctorId', doc._id)}
                             disabled={!!isLocked}
-                            className={`w-full p-4 rounded-2xl border text-left transition-all flex items-center gap-4 ${
-                              formData.doctorId === doc._id 
-                                ? "border-primary bg-primary/5 shadow-sm" 
-                                : isLocked
-                                  ? "border-border/50 opacity-50 cursor-not-allowed grayscale"
-                                  : "border-border hover:border-primary/40 hover:bg-muted"
-                            }`}
+                            className={`w-full p-4 rounded-2xl border text-left transition-all flex items-center gap-4 ${formData.doctorId === doc._id
+                              ? "border-primary bg-primary/5 shadow-sm"
+                              : isLocked
+                                ? "border-border/50 opacity-50 cursor-not-allowed grayscale"
+                                : "border-border hover:border-primary/40 hover:bg-muted"
+                              }`}
                           >
                             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm shrink-0 overflow-hidden">
                               {doc.avatar ? (
@@ -830,8 +825,8 @@ export function BookingModal() {
                             </div>
                             <div className="text-right">
                               <div className="flex items-center gap-0.5 mt-0.5">
-                                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                                  <span className="text-[10px] font-bold">{doc.rating || '5.0'}</span>
+                                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                <span className="text-[10px] font-bold">{doc.rating || '5.0'}</span>
                               </div>
                             </div>
                           </button>
@@ -856,8 +851,8 @@ export function BookingModal() {
                         <label className="text-xs font-semibold flex items-center gap-2">
                           <CalendarIcon className="w-3.5 h-3.5 text-primary" /> Select Date
                         </label>
-                        <input 
-                          type="date" 
+                        <input
+                          type="date"
                           value={formData.date}
                           onChange={(e) => updateForm('date', e.target.value)}
                           min={new Date().toISOString().split('T')[0]}
@@ -881,11 +876,10 @@ export function BookingModal() {
                                 <button
                                   key={time}
                                   onClick={() => updateForm('time', time)}
-                                  className={`py-2.5 px-4 rounded-xl border transition-all text-xs font-semibold ${
-                                    formData.time === time 
-                                      ? "bg-primary text-white border-primary shadow-sm" 
-                                      : "bg-background border-border hover:border-primary/50 text-foreground"
-                                  }`}
+                                  className={`py-2.5 px-4 rounded-xl border transition-all text-xs font-semibold ${formData.time === time
+                                    ? "bg-primary text-white border-primary shadow-sm"
+                                    : "bg-background border-border hover:border-primary/50 text-foreground"
+                                    }`}
                                 >
                                   {time}
                                 </button>
@@ -910,9 +904,8 @@ export function BookingModal() {
                     {whatsappMsg ? (
                       <div className="space-y-6 text-center py-6">
                         {/* Status Icon */}
-                        <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner ${
-                          formData.paymentMethod === "Cash" ? "bg-amber-500/10 text-amber-500" : "bg-emerald-500/10 text-emerald-500"
-                        }`}>
+                        <div className={`w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 shadow-inner ${formData.paymentMethod === "Cash" ? "bg-amber-500/10 text-amber-500" : "bg-emerald-500/10 text-emerald-500"
+                          }`}>
                           {formData.paymentMethod === "Cash" ? <AlertCircle className="w-12 h-12" /> : <CheckCircle2 className="w-12 h-12" />}
                         </div>
 
@@ -942,7 +935,7 @@ export function BookingModal() {
                               <div className="flex items-center justify-center gap-2 mb-1">
                                 <span className="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-3.5 py-1 rounded-full">Patient Account Created</span>
                               </div>
-                              
+
                               <p className="text-xs text-muted-foreground leading-relaxed text-center">
                                 We've automatically created your patient profile. Your receipt have been dispatched to your registered WhatsApp number.
                               </p>
@@ -977,285 +970,285 @@ export function BookingModal() {
                         <div className="space-y-4">
                           {/* Patient info fields */}
                           {!loggedInUser ? (
-                          <div className="border border-border/80 rounded-2xl p-4 bg-muted/20 space-y-3">
-                            <div className="flex items-center justify-between mb-2">
-                              <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Patient Info</h4>
-                              <div className="flex items-center gap-3">
-                                <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                                  <input 
-                                    type="radio" 
-                                    name="patientType"
-                                    checked={!formData.isExistingPatient} 
-                                    onChange={() => {
-                                      updateForm('isExistingPatient', false);
-                                      setOtpStep('phone');
-                                      setOtpCode("");
-                                      setOtpError("");
-                                    }} 
-                                    className="accent-primary" 
-                                  />
-                                  New Patient
-                                </label>
-                                <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
-                                  <input 
-                                    type="radio" 
-                                    name="patientType"
-                                    checked={formData.isExistingPatient} 
-                                    onChange={() => {
-                                      updateForm('isExistingPatient', true);
-                                      setOtpStep('phone');
-                                      setOtpCode("");
-                                      setOtpError("");
-                                    }} 
-                                    className="accent-primary" 
-                                  />
-                                  Existing Patient
-                                </label>
-                              </div>
-                            </div>
-                            
-                            {!formData.isExistingPatient ? (
-                              <>
-                                <div className="space-y-4 mt-2">
-                                  <div className="grid grid-cols-2 gap-3">
-                                  <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                      <User className="h-3.5 w-3.5 text-muted-foreground/70" />
-                                    </div>
-                                    <input 
-                                      type="text" 
-                                      value={formData.firstName}
-                                      onChange={(e) => {
-                                        const val = e.target.value.replace(/[^A-Za-z\s]/g, '');
-                                        updateForm('firstName', val);
+                            <div className="border border-border/80 rounded-2xl p-4 bg-muted/20 space-y-3">
+                              <div className="flex items-center justify-between mb-2">
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Patient Info</h4>
+                                <div className="flex items-center gap-3">
+                                  <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                                    <input
+                                      type="radio"
+                                      name="patientType"
+                                      checked={!formData.isExistingPatient}
+                                      onChange={() => {
+                                        updateForm('isExistingPatient', false);
+                                        setOtpStep('phone');
+                                        setOtpCode("");
+                                        setOtpError("");
                                       }}
-                                      className="bg-background/50 border border-border/60 hover:border-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none" 
-                                      placeholder="Enter first name" 
+                                      className="accent-primary"
                                     />
-                                  </div>
-                                  <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                      <User className="h-3.5 w-3.5 text-muted-foreground/70" />
-                                    </div>
-                                    <input 
-                                      type="text" 
-                                      value={formData.lastName}
-                                      onChange={(e) => {
-                                        const val = e.target.value.replace(/[^A-Za-z\s]/g, '');
-                                        updateForm('lastName', val);
+                                    New Patient
+                                  </label>
+                                  <label className="flex items-center gap-1.5 text-xs font-medium cursor-pointer">
+                                    <input
+                                      type="radio"
+                                      name="patientType"
+                                      checked={formData.isExistingPatient}
+                                      onChange={() => {
+                                        updateForm('isExistingPatient', true);
+                                        setOtpStep('phone');
+                                        setOtpCode("");
+                                        setOtpError("");
                                       }}
-                                      className="bg-background/50 border border-border/60 hover:border-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none" 
-                                      placeholder="Enter last name" 
+                                      className="accent-primary"
                                     />
-                                  </div>
+                                    Existing Patient
+                                  </label>
                                 </div>
-                                <div className="space-y-4">
-                                  <div className="flex flex-col relative">
-                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10 h-[38px]">
-                                      <Mail className="h-3.5 w-3.5 text-muted-foreground/70" />
-                                    </div>
-                                    <input 
-                                      type="email" 
-                                      value={formData.email}
-                                      onBlur={(e) => {
-                                        if (e.target.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.target.value)) {
-                                          setEmailError("Invalid email address format.");
-                                        } else {
-                                          setEmailError("");
-                                        }
-                                      }}
-                                      onChange={(e) => {
-                                        updateForm('email', e.target.value);
-                                        if (emailError) setEmailError("");
-                                      }}
-                                      className={`bg-background/50 border ${emailError ? 'border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20' : 'border-border/60 hover:border-primary/40 focus:border-primary focus:ring-primary/30'} rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none focus:ring-1`} 
-                                      placeholder="Enter your email address (optional)" 
-                                    />
-                                    {emailError && <span className="text-[10px] text-rose-500 font-medium mt-1.5 px-1">{emailError}</span>}
-                                  </div>
-                                  
-                                  <div className="flex flex-col space-y-3 p-3 rounded-2xl bg-muted/30 border border-border/40">
-                                    <div className="flex gap-2 relative">
-                                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <Phone className="h-3.5 w-3.5 text-muted-foreground/70" />
+                              </div>
+
+                              {!formData.isExistingPatient ? (
+                                <>
+                                  <div className="space-y-4 mt-2">
+                                    <div className="grid grid-cols-2 gap-3">
+                                      <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                          <User className="h-3.5 w-3.5 text-muted-foreground/70" />
+                                        </div>
+                                        <input
+                                          type="text"
+                                          value={formData.firstName}
+                                          onChange={(e) => {
+                                            const val = e.target.value.replace(/[^A-Za-z\s]/g, '');
+                                            updateForm('firstName', val);
+                                          }}
+                                          className="bg-background/50 border border-border/60 hover:border-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none"
+                                          placeholder="Enter first name"
+                                        />
                                       </div>
-                                      <input 
-                                        type="tel" 
-                                        value={formData.phone}
-                                        onChange={(e) => {
-                                          let val = e.target.value.replace(/\D/g, '');
-                                          if (val.length > 0 && !/^[6-9]/.test(val[0])) {
-                                            val = '';
-                                          }
-                                          updateForm('phone', val);
-                                          if (otpStep !== 'phone') setOtpStep('phone');
-                                        }}
-                                        disabled={otpStep === 'verified' || loadingOtp}
-                                        maxLength={10}
-                                        className="bg-background/80 border border-border/60 hover:border-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none flex-1 disabled:opacity-60" 
-                                        placeholder="Enter WhatsApp number" 
-                                      />
-                                      {otpStep === 'phone' && (
-                                        <button 
-                                          type="button"
-                                          onClick={handleSendOtp}
-                                          disabled={loadingOtp || formData.phone.length !== 10}
-                                          className="bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shadow-sm disabled:opacity-50 hover:bg-primary/90 transition-all active:scale-95"
-                                        >
-                                          {loadingOtp ? "Sending..." : "Verify"}
-                                        </button>
-                                      )}
-                                      {otpStep === 'verified' && (
-                                        <div className="bg-emerald-50 text-emerald-600 px-4 py-2.5 rounded-xl text-xs font-bold border border-emerald-200/60 flex items-center gap-1.5 whitespace-nowrap shadow-sm">
-                                          <ShieldCheck className="w-4 h-4" /> Verified
+                                      <div className="relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                          <User className="h-3.5 w-3.5 text-muted-foreground/70" />
                                         </div>
-                                      )}
+                                        <input
+                                          type="text"
+                                          value={formData.lastName}
+                                          onChange={(e) => {
+                                            const val = e.target.value.replace(/[^A-Za-z\s]/g, '');
+                                            updateForm('lastName', val);
+                                          }}
+                                          className="bg-background/50 border border-border/60 hover:border-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none"
+                                          placeholder="Enter last name"
+                                        />
+                                      </div>
                                     </div>
-                                    
-                                    {otpStep === 'otp' && (
-                                      <motion.div 
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        className="space-y-2 pt-1"
-                                      >
-                                        <div className="flex gap-2">
-                                          <input 
-                                            type="text" 
-                                            value={otpCode}
-                                            onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                                            maxLength={6}
-                                            className="bg-background border border-primary/30 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-2.5 text-sm font-medium w-full tracking-[0.25em] text-center transition-all focus:outline-none flex-1 shadow-sm" 
-                                            placeholder="Enter 6-digit OTP" 
+                                    <div className="space-y-4">
+                                      <div className="flex flex-col relative">
+                                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10 h-[38px]">
+                                          <Mail className="h-3.5 w-3.5 text-muted-foreground/70" />
+                                        </div>
+                                        <input
+                                          type="email"
+                                          value={formData.email}
+                                          onBlur={(e) => {
+                                            if (e.target.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.target.value)) {
+                                              setEmailError("Invalid email address format.");
+                                            } else {
+                                              setEmailError("");
+                                            }
+                                          }}
+                                          onChange={(e) => {
+                                            updateForm('email', e.target.value);
+                                            if (emailError) setEmailError("");
+                                          }}
+                                          className={`bg-background/50 border ${emailError ? 'border-rose-500/50 focus:border-rose-500 focus:ring-rose-500/20' : 'border-border/60 hover:border-primary/40 focus:border-primary focus:ring-primary/30'} rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none focus:ring-1`}
+                                          placeholder="Enter your email address (optional)"
+                                        />
+                                        {emailError && <span className="text-[10px] text-rose-500 font-medium mt-1.5 px-1">{emailError}</span>}
+                                      </div>
+
+                                      <div className="flex flex-col space-y-3 p-3 rounded-2xl bg-muted/30 border border-border/40">
+                                        <div className="flex gap-2 relative">
+                                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                            <Phone className="h-3.5 w-3.5 text-muted-foreground/70" />
+                                          </div>
+                                          <input
+                                            type="tel"
+                                            value={formData.phone}
+                                            onChange={(e) => {
+                                              let val = e.target.value.replace(/\D/g, '');
+                                              if (val.length > 0 && !/^[6-9]/.test(val[0])) {
+                                                val = '';
+                                              }
+                                              updateForm('phone', val);
+                                              if (otpStep !== 'phone') setOtpStep('phone');
+                                            }}
+                                            disabled={otpStep === 'verified' || loadingOtp}
+                                            maxLength={10}
+                                            className="bg-background/80 border border-border/60 hover:border-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 rounded-xl pl-9 pr-3 py-2.5 text-xs w-full transition-all focus:outline-none flex-1 disabled:opacity-60"
+                                            placeholder="Enter WhatsApp number"
                                           />
-                                          <button 
-                                            type="button"
-                                            onClick={handleVerifyOtp}
-                                            disabled={loadingOtp || otpCode.length < 4}
-                                            className="bg-primary text-primary-foreground px-6 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shadow-md disabled:opacity-50 hover:bg-primary/90 transition-all active:scale-95"
-                                          >
-                                            {loadingOtp ? "Verifying..." : "Confirm OTP"}
-                                          </button>
+                                          {otpStep === 'phone' && (
+                                            <button
+                                              type="button"
+                                              onClick={handleSendOtp}
+                                              disabled={loadingOtp || formData.phone.length !== 10}
+                                              className="bg-primary text-primary-foreground px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shadow-sm disabled:opacity-50 hover:bg-primary/90 transition-all active:scale-95"
+                                            >
+                                              {loadingOtp ? "Sending..." : "Verify"}
+                                            </button>
+                                          )}
+                                          {otpStep === 'verified' && (
+                                            <div className="bg-emerald-50 text-emerald-600 px-4 py-2.5 rounded-xl text-xs font-bold border border-emerald-200/60 flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+                                              <ShieldCheck className="w-4 h-4" /> Verified
+                                            </div>
+                                          )}
                                         </div>
-                                        <div className="flex items-center justify-end px-1">
-                                          <button
-                                            type="button"
-                                            onClick={handleSendOtp}
-                                            disabled={resendTimer > 0 || loadingOtp}
-                                            className="text-[10px] font-bold text-primary hover:underline disabled:text-muted-foreground disabled:no-underline disabled:opacity-60 transition-all ml-auto"
+
+                                        {otpStep === 'otp' && (
+                                          <motion.div
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            className="space-y-2 pt-1"
                                           >
-                                            {resendTimer > 0 ? `Resend OTP in ${resendTimer}s` : "Resend OTP"}
-                                          </button>
-                                        </div>
-                                      </motion.div>
-                                    )}
-                                    
-                                    {otpError && (
-                                      <p className="text-[11px] text-rose-500 font-medium px-1 mt-1">{otpError}</p>
-                                    )}
-                                  </div>
-                                </div>
-                              </div>
-                            </>
-                            ) : (
-                              <div className="space-y-3">
-                                <div className="flex gap-2">
-                                  <input 
-                                    type="tel" 
-                                    value={formData.phone}
-                                    onChange={(e) => {
-                                      let val = e.target.value.replace(/\D/g, '');
-                                      if (val.length > 0 && !/^[6-9]/.test(val[0])) {
-                                        val = '';
-                                      }
-                                      updateForm('phone', val);
-                                      if (otpStep !== 'phone') setOtpStep('phone');
-                                    }}
-                                    disabled={otpStep === 'verified' || loadingOtp}
-                                    maxLength={10}
-                                    className="bg-background border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary flex-1 disabled:opacity-50" 
-                                    placeholder="Enter WhatsApp number" 
-                                  />
-                                  {otpStep === 'phone' && (
-                                    <button 
-                                      type="button"
-                                      onClick={handleSendOtp}
-                                      disabled={loadingOtp || formData.phone.length !== 10}
-                                      className="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap disabled:opacity-50"
-                                    >
-                                      {loadingOtp ? "Sending..." : "Verify"}
-                                    </button>
-                                  )}
-                                  {otpStep === 'verified' && (
-                                    <div className="bg-emerald-50 text-emerald-600 px-4 py-2 rounded-xl text-xs font-bold border border-emerald-200 flex items-center gap-1.5 whitespace-nowrap">
-                                      <ShieldCheck className="w-3.5 h-3.5" /> Verified
-                                    </div>
-                                  )}
-                                </div>
+                                            <div className="flex gap-2">
+                                              <input
+                                                type="text"
+                                                value={otpCode}
+                                                onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
+                                                maxLength={6}
+                                                className="bg-background border border-primary/30 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-2.5 text-sm font-medium w-full tracking-[0.25em] text-center transition-all focus:outline-none flex-1 shadow-sm"
+                                                placeholder="Enter 6-digit OTP"
+                                              />
+                                              <button
+                                                type="button"
+                                                onClick={handleVerifyOtp}
+                                                disabled={loadingOtp || otpCode.length < 4}
+                                                className="bg-primary text-primary-foreground px-6 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap shadow-md disabled:opacity-50 hover:bg-primary/90 transition-all active:scale-95"
+                                              >
+                                                {loadingOtp ? "Verifying..." : "Confirm OTP"}
+                                              </button>
+                                            </div>
+                                            <div className="flex items-center justify-end px-1">
+                                              <button
+                                                type="button"
+                                                onClick={handleSendOtp}
+                                                disabled={resendTimer > 0 || loadingOtp}
+                                                className="text-[10px] font-bold text-primary hover:underline disabled:text-muted-foreground disabled:no-underline disabled:opacity-60 transition-all ml-auto"
+                                              >
+                                                {resendTimer > 0 ? `Resend OTP in ${resendTimer}s` : "Resend OTP"}
+                                              </button>
+                                            </div>
+                                          </motion.div>
+                                        )}
 
-                                {otpStep === 'verified' && (
-                                  <div className="grid grid-cols-2 gap-3 mt-3">
-                                    <input 
-                                      type="text" 
-                                      value={formData.firstName}
-                                      disabled
-                                      className="bg-muted border border-border rounded-xl px-3 py-2 text-xs opacity-70 cursor-not-allowed" 
-                                      placeholder="Enter first name" 
-                                    />
-                                    <input 
-                                      type="text" 
-                                      value={formData.lastName}
-                                      disabled
-                                      className="bg-muted border border-border rounded-xl px-3 py-2 text-xs opacity-70 cursor-not-allowed" 
-                                      placeholder="Enter last name" 
-                                    />
-                                  </div>
-                                )}
-
-                                {otpStep === 'otp' && (
-                                  <div className="space-y-2">
-                                    <div className="flex gap-2">
-                                      <input 
-                                        type="text" 
-                                        value={otpCode}
-                                        onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
-                                        maxLength={6}
-                                        className="bg-background border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary flex-1 tracking-widest text-center" 
-                                        placeholder="Enter 6-digit OTP" 
-                                      />
-                                      <button 
-                                        type="button"
-                                        onClick={handleVerifyOtp}
-                                        disabled={loadingOtp || otpCode.length < 4}
-                                        className="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap disabled:opacity-50"
-                                      >
-                                        {loadingOtp ? "Verifying..." : "Confirm"}
-                                      </button>
+                                        {otpError && (
+                                          <p className="text-[11px] text-rose-500 font-medium px-1 mt-1">{otpError}</p>
+                                        )}
+                                      </div>
                                     </div>
-                                    <div className="text-right">
+                                  </div>
+                                </>
+                              ) : (
+                                <div className="space-y-3">
+                                  <div className="flex gap-2">
+                                    <input
+                                      type="tel"
+                                      value={formData.phone}
+                                      onChange={(e) => {
+                                        let val = e.target.value.replace(/\D/g, '');
+                                        if (val.length > 0 && !/^[6-9]/.test(val[0])) {
+                                          val = '';
+                                        }
+                                        updateForm('phone', val);
+                                        if (otpStep !== 'phone') setOtpStep('phone');
+                                      }}
+                                      disabled={otpStep === 'verified' || loadingOtp}
+                                      maxLength={10}
+                                      className="bg-background border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary flex-1 disabled:opacity-50"
+                                      placeholder="Enter WhatsApp number"
+                                    />
+                                    {otpStep === 'phone' && (
                                       <button
                                         type="button"
                                         onClick={handleSendOtp}
-                                        disabled={resendTimer > 0 || loadingOtp}
-                                        className="text-[10px] font-bold text-primary hover:underline disabled:text-muted-foreground disabled:no-underline disabled:cursor-not-allowed"
+                                        disabled={loadingOtp || formData.phone.length !== 10}
+                                        className="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap disabled:opacity-50"
                                       >
-                                        {resendTimer > 0 ? `Resend OTP in ${resendTimer}s` : "Resend OTP"}
+                                        {loadingOtp ? "Sending..." : "Verify"}
                                       </button>
-                                    </div>
+                                    )}
+                                    {otpStep === 'verified' && (
+                                      <div className="bg-emerald-50 text-emerald-600 px-4 py-2 rounded-xl text-xs font-bold border border-emerald-200 flex items-center gap-1.5 whitespace-nowrap">
+                                        <ShieldCheck className="w-3.5 h-3.5" /> Verified
+                                      </div>
+                                    )}
                                   </div>
-                                )}
-                                
-                                {otpError && (
-                                  <p className="text-xs text-rose-500 font-medium">{otpError}</p>
-                                )}
-                              </div>
-                            )}
-                          </div>
+
+                                  {otpStep === 'verified' && (
+                                    <div className="grid grid-cols-2 gap-3 mt-3">
+                                      <input
+                                        type="text"
+                                        value={formData.firstName}
+                                        disabled
+                                        className="bg-muted border border-border rounded-xl px-3 py-2 text-xs opacity-70 cursor-not-allowed"
+                                        placeholder="Enter first name"
+                                      />
+                                      <input
+                                        type="text"
+                                        value={formData.lastName}
+                                        disabled
+                                        className="bg-muted border border-border rounded-xl px-3 py-2 text-xs opacity-70 cursor-not-allowed"
+                                        placeholder="Enter last name"
+                                      />
+                                    </div>
+                                  )}
+
+                                  {otpStep === 'otp' && (
+                                    <div className="space-y-2">
+                                      <div className="flex gap-2">
+                                        <input
+                                          type="text"
+                                          value={otpCode}
+                                          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
+                                          maxLength={6}
+                                          className="bg-background border border-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary flex-1 tracking-widest text-center"
+                                          placeholder="Enter 6-digit OTP"
+                                        />
+                                        <button
+                                          type="button"
+                                          onClick={handleVerifyOtp}
+                                          disabled={loadingOtp || otpCode.length < 4}
+                                          className="bg-primary text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap disabled:opacity-50"
+                                        >
+                                          {loadingOtp ? "Verifying..." : "Confirm"}
+                                        </button>
+                                      </div>
+                                      <div className="text-right">
+                                        <button
+                                          type="button"
+                                          onClick={handleSendOtp}
+                                          disabled={resendTimer > 0 || loadingOtp}
+                                          className="text-[10px] font-bold text-primary hover:underline disabled:text-muted-foreground disabled:no-underline disabled:cursor-not-allowed"
+                                        >
+                                          {resendTimer > 0 ? `Resend OTP in ${resendTimer}s` : "Resend OTP"}
+                                        </button>
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {otpError && (
+                                    <p className="text-xs text-rose-500 font-medium">{otpError}</p>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                           ) : (
                             <div className="border border-border/80 rounded-2xl p-4 bg-muted/20 space-y-3">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Patient Info</h4>
-                                <div className="text-sm font-medium text-foreground">
-                                   Booking as <span className="font-bold">{loggedInUser.name}</span> ({loggedInUser.phone})
-                                </div>
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Patient Info</h4>
+                              <div className="text-sm font-medium text-foreground">
+                                Booking as <span className="font-bold">{loggedInUser.name}</span> ({loggedInUser.phone})
+                              </div>
                             </div>
                           )}
 
@@ -1264,11 +1257,11 @@ export function BookingModal() {
                             <div className="border border-border/80 rounded-2xl p-4 bg-muted/20 space-y-3">
                               <h4 className="text-xs font-bold uppercase tracking-wider text-primary">Payment Method</h4>
                               <div className="flex gap-4">
-                                <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
-                                  <input 
-                                    type="radio" 
-                                    name="paymentMethodModal" 
-                                    value="Online" 
+                                <label className="hidden items-center gap-2 text-xs font-medium cursor-pointer">
+                                  <input
+                                    type="radio"
+                                    name="paymentMethodModal"
+                                    value="Online"
                                     checked={formData.paymentMethod === "Online"}
                                     onChange={(e) => updateForm('paymentMethod', e.target.value)}
                                     className="accent-primary"
@@ -1276,10 +1269,10 @@ export function BookingModal() {
                                   Pay Online (UPI/Card)
                                 </label>
                                 <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
-                                  <input 
-                                    type="radio" 
-                                    name="paymentMethodModal" 
-                                    value="Cash" 
+                                  <input
+                                    type="radio"
+                                    name="paymentMethodModal"
+                                    value="Cash"
                                     checked={formData.paymentMethod === "Cash"}
                                     onChange={(e) => updateForm('paymentMethod', e.target.value)}
                                     className="accent-primary"
@@ -1287,7 +1280,7 @@ export function BookingModal() {
                                   Pay in Cash (At Clinic)
                                 </label>
                               </div>
-                              
+
                               {formData.paymentMethod === "Cash" && (
                                 <div className="p-3 bg-amber-500/10 text-amber-800 dark:text-amber-300 text-xs font-medium rounded-xl border border-amber-500/25 flex gap-2 items-start mt-2">
                                   <AlertCircle className="w-4 h-4 shrink-0 text-amber-600 mt-0.5" />
@@ -1317,9 +1310,9 @@ export function BookingModal() {
               ) : (
                 <div />
               )}
-              
+
               {whatsappMsg ? (
-                <Button 
+                <Button
                   onClick={() => {
                     closeBooking();
                     if (window.location.pathname === "/patient/dashboard") {
@@ -1327,26 +1320,25 @@ export function BookingModal() {
                     } else {
                       router.push("/patient/dashboard");
                     }
-                  }} 
+                  }}
                   className="rounded-full px-8 bg-primary hover:bg-primary/95 text-white text-xs font-bold"
                 >
                   Go to Dashboard
                 </Button>
               ) : step < totalSteps ? (
-                <Button 
-                  onClick={nextStep} 
+                <Button
+                  onClick={nextStep}
                   disabled={!isStepValid()}
                   className="rounded-full px-6 text-xs"
                 >
                   Continue <ChevronRight className="w-4 h-4 ml-1.5" />
                 </Button>
               ) : (
-                <Button 
-                  onClick={handleConfirmBooking} 
-                  disabled={submitting || !isStepValid()} 
-                  className={`rounded-full px-8 shadow-xl text-white text-xs font-bold ${
-                    formData.paymentMethod === "Cash" ? "bg-amber-600 hover:bg-amber-700" : "bg-emerald-600 hover:bg-emerald-700"
-                  }`}
+                <Button
+                  onClick={handleConfirmBooking}
+                  disabled={submitting || !isStepValid()}
+                  className={`rounded-full px-8 shadow-xl text-white text-xs font-bold ${formData.paymentMethod === "Cash" ? "bg-amber-600 hover:bg-amber-700" : "bg-emerald-600 hover:bg-emerald-700"
+                    }`}
                 >
                   {submitting ? "Processing..." : formData.paymentMethod === "Cash" ? "Confirm Provisional Booking" : "Pay & Book Appointment"}
                 </Button>
