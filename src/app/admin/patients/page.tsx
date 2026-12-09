@@ -67,6 +67,7 @@ interface PatientSummary {
   appointmentMode: "Online" | "Walk-in" | "Both" | "None";
   totalAppointments: number;
   lastAppointmentDate: string | null;
+  lastAppointmentTime?: string | null;
 }
 
 interface FilterOptions {
