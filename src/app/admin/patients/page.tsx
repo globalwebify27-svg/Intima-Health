@@ -68,6 +68,7 @@ interface PatientSummary {
   totalAppointments: number;
   lastAppointmentDate: string | null;
   lastAppointmentTime?: string | null;
+  lastActivityAt?: string;
 }
 
 interface FilterOptions {
@@ -110,7 +111,7 @@ export default function AdminPatientsPage() {
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
-  const [sortBy, setSortBy] = useState<"newest" | "oldest" | "name_asc" | "name_desc" | "appointments">("newest");
+  const [sortBy, setSortBy] = useState<"recent_activity" | "newest" | "oldest" | "name_asc" | "name_desc" | "appointments">("recent_activity");
 
   // Selected Patient Details Drawer/Modal
   const [selectedPatientId, setSelectedPatientId] = useState<string | null>(null);
@@ -260,6 +261,9 @@ export default function AdminPatientsPage() {
         return true;
       })
       .sort((a, b) => {
+        if (sortBy === "recent_activity") {
+          return new Date(b.lastActivityAt || b.createdAt).getTime() - new Date(a.lastActivityAt || a.createdAt).getTime();
+        }
         if (sortBy === "newest") {
           return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
         }
@@ -629,6 +633,7 @@ export default function AdminPatientsPage() {
               onChange={(e) => setSortBy(e.target.value as any)}
               className="h-8 px-2 text-xs font-medium rounded-lg border border-border bg-background text-foreground focus:outline-none"
             >
+              <option value="recent_activity">Latest Activity</option>
               <option value="newest">Newest Registered</option>
               <option value="oldest">Oldest Registered</option>
               <option value="name_asc">Name (A → Z)</option>
