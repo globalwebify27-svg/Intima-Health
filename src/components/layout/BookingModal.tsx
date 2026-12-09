@@ -808,10 +808,23 @@ export function BookingModal() {
                           >
                             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm shrink-0 overflow-hidden">
                               {doc.avatar ? (
-                                <img src={doc.avatar} alt={doc.name} className="w-full h-full object-cover" />
-                              ) : (
-                                doc.name.split(' ').pop()?.[0]
-                              )}
+                                <img
+                                  src={doc.avatar}
+                                  alt={doc.name}
+                                  className="w-full h-full object-cover"
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = "none";
+                                    const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                                    if (fallback) fallback.style.display = "flex";
+                                  }}
+                                />
+                              ) : null}
+                              <span
+                                className="w-full h-full items-center justify-center"
+                                style={{ display: doc.avatar ? "none" : "flex" }}
+                              >
+                                {doc.name.split(' ').pop()?.[0]}
+                              </span>
                             </div>
                             <div className="flex-1 min-w-0">
                               <h4 className="text-sm font-bold break-words">{doc.name}</h4>
