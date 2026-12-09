@@ -802,13 +802,21 @@ export default function AdminPatientsPage() {
                         )}
                       </td>
 
-                      {/* Registration Date */}
+                      {/* Registration Date & Latest Appointment */}
                       <td className="py-3.5 px-4 text-xs text-muted-foreground">
-                        {new Date(patient.createdAt).toLocaleDateString("en-IN", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
+                        <div>
+                          {new Date(patient.createdAt).toLocaleDateString("en-IN", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          })}
+                        </div>
+                        {patient.lastAppointmentDate && (
+                          <div className="text-[11px] text-primary font-medium mt-0.5">
+                            Appt: {patient.lastAppointmentDate}
+                            {patient.lastAppointmentTime ? ` • ${patient.lastAppointmentTime}` : ""}
+                          </div>
+                        )}
                       </td>
 
                       {/* Status */}

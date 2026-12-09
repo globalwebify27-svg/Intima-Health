@@ -193,7 +193,16 @@ export async function GET(req: Request) {
         appointmentMode: appointmentModeSummary,
         totalAppointments: patientApps.length + patientTherapies.length,
         lastAppointmentDate,
+        lastAppointmentTime: latestApp?.time || null,
+        lastAppointmentStatus: latestApp?.status || null,
+        lastActivityAt: latestApp?.createdAt || patient.createdAt,
       };
+    });
+
+    enrichedPatients.sort((a, b) => {
+      const aTime = new Date(a.lastActivityAt || a.createdAt).getTime();
+      const bTime = new Date(b.lastActivityAt || b.createdAt).getTime();
+      return bTime - aTime;
     });
 
     // 5. Aggregate KPI Metrics
