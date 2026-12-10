@@ -119,7 +119,7 @@ export function Conditions() {
               Clinical Specializations
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.1]">
-              Our Mental Health &amp; <br />
+              Our Sexual Health &amp; <br />
               <span className="text-primary">Treatment Services</span>
             </h2>
           </div>

@@ -39,7 +39,7 @@ export function SeekHelpSection() {
               <span className="text-primary">Professional Help?</span>
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground font-medium leading-relaxed max-w-2xl mx-auto">
-              Consider speaking with a qualified mental health professional if you or someone you care about experiences:
+              Consider speaking with a qualified sexual health professional if you or someone you care about experiences:
             </p>
           </motion.div>
 

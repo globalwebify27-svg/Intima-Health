@@ -69,7 +69,7 @@ export function Hero() {
             className="lg:col-span-7 z-10 max-w-3xl"
           >
             <motion.h1 variants={itemVariants} className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground leading-[1.12] mb-5">
-              Expert Mental Health &amp; Psychiatric Care at <br />
+              Expert Sexual Health &amp; Psychiatric Care at <br />
               <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient">
                 KELKAR MANAS HEALTH CARE
               </span>

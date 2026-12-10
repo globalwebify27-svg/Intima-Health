@@ -42,17 +42,24 @@ export function Footer() {
                 KELKAR MANAS <span className="text-white/60 font-semibold text-lg block sm:inline">HEALTH CARE</span>
               </span>
               <p className="text-xs font-semibold text-white/70 mb-4 tracking-wider uppercase">
-                Expert Care for Mental Health, Emotional Well-being &amp; Addiction Recovery
+                Expert Care for Sexual Health, Emotional Well-being &amp; Addiction Recovery
               </p>
               
               <div className="text-sm text-white/80 leading-relaxed font-medium mb-4 space-y-1">
                 <p>
-                  <strong>Address:</strong> 101, 102, 103, &amp; 104, Gulmohar Heights, Behind Fatema Church, Ghodbandar Road, Majiwada, Thane
+                  <strong>Bhosari Clinic Address:</strong> Ground Floor, Shop No. 26, Gera Imperium Gateway, Geeta Metro Station, Nashik Phata, Bhosari, Pune – 411045, Pune
+                </p>
+                <p>
+                  <strong>Baner Clinic Address:</strong> 205, Second Floor, Platinum 9, Near Audi Showroom, Sus Baner Road, Baner
                 </p>
                 <p>
                   <strong>Phone:</strong>{" "}
-                  <a href="tel:+917030414140" className="underline hover:text-white transition-colors">
-                    +91 7030414140
+                  <a href="tel:+918484931874" className="underline hover:text-white transition-colors">
+                    +91 8484931874
+                  </a>
+                  {" / "}
+                  <a href="tel:+917028088838" className="underline hover:text-white transition-colors">
+                    +91 7028088838
                   </a>
                 </p>
                 <p>
@@ -85,14 +92,14 @@ export function Footer() {
               
               <div className="flex flex-wrap gap-3">
                 <a 
-                  href="tel:+917030414140" 
+                  href="tel:+918484931874" 
                   aria-label="Call Hospital"
                   className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all hover:-translate-y-1"
                 >
                   <Phone className="w-4 h-4" />
                 </a>
                 <a 
-                  href="https://api.whatsapp.com/send?phone=917030414140" 
+                  href="https://api.whatsapp.com/send?phone=918484931874" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   aria-label="WhatsApp"
