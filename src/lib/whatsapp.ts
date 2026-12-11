@@ -147,7 +147,6 @@ export async function sendAppointmentBookingInitiated({
     recipientId: patientId, phone,
     campaignName: "kelkar_appointment_booking_initiated1",
     templateParams: [patientName, cleanDoctorName, date, time, mode, clinicName, managerPhone],
-    buttons
   });
 }
 
