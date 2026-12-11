@@ -355,5 +355,37 @@ export async function sendAppointmentBookingMessage(appointmentId: string, isPai
 }
 
 export async function sendPrescriptionMessage(consultationId: string) {
-  // We will migrate this in the API endpoints to use the new exact templates directly
+  try {
+    const mongoose = (await import("mongoose")).default;
+    const consultationModel = mongoose.models.Consultation || mongoose.model("Consultation", new mongoose.Schema({}, { strict: false }));
+    const consultation = await consultationModel
+      .findById(consultationId)
+      .populate("patientId")
+      .populate("doctorId")
+      .populate("appointmentId")
+      .exec();
+
+    if (!consultation) return;
+    const patient = consultation.patientId as any;
+    const doctor = consultation.doctorId as any;
+    const appointment = consultation.appointmentId as any;
+    if (!patient || !patient.phone) return;
+
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://kelkarmanasclinic.com";
+    const prescriptionUrl = `${appUrl}/api/consultations/${consultationId}/prescription`;
+    const date = appointment?.date || new Date().toISOString().split("T")[0];
+    const time = appointment?.time || "";
+
+    return await sendAppointmentCompletedPrescriptionIssued({
+      patientId: patient._id?.toString(),
+      phone: patient.phone,
+      patientName: patient.name || "Patient",
+      doctorName: doctor?.name || "Doctor",
+      date,
+      time,
+      prescriptionUrl,
+    });
+  } catch (err) {
+    console.error("[AiSensy] sendPrescriptionMessage error:", err);
+  }
 }
