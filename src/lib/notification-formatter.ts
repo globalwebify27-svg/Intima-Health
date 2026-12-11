@@ -13,6 +13,7 @@ const TEMPLATE_TITLE_MAP: Record<string, string> = {
   video_consultation_reminder: "Video Consultation Reminder",
   appointment_completed_prescription_issued: "Prescription Ready",
   kelkar_appointment_completed_prescription_issued: "Prescription Ready",
+  kelkar_appointment_completed_prescription_issued_pdf: "Prescription Ready",
   payment_successful: "Payment Received",
   kelkar_payment_successful: "Payment Received",
   refund_completed: "Refund Processed",
@@ -106,7 +107,8 @@ export function formatNotificationFromTemplate(
       };
     }
     case "appointment_completed_prescription_issued":
-    case "kelkar_appointment_completed_prescription_issued": {
+    case "kelkar_appointment_completed_prescription_issued":
+    case "kelkar_appointment_completed_prescription_issued_pdf": {
       const [, doctor, date] = params;
       return {
         title,

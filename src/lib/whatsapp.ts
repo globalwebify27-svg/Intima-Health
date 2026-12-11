@@ -212,7 +212,7 @@ export async function sendAppointmentCompletedPrescriptionIssued({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "kelkar_appointment_completed_prescription_issued",
+    campaignName: "kelkar_appointment_completed_prescription_issued_pdf",
     templateParams: [patientName, doctorName, date, time],
     media: prescriptionUrl ? { url: prescriptionUrl, filename: "Prescription.pdf" } : undefined
   });
