@@ -525,7 +525,7 @@ export class AppointmentNotificationService {
                 recipientId: notif.recipientId,
                 recipientType: "PATIENT",
                 phone: notif.recipientPhone,
-                campaignName: "appointment_reminder",
+                campaignName: "kelkar_appointment_reminder",
                 templateParams: [
                   patientName,
                   doctorName,

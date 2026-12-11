@@ -12,7 +12,7 @@ export async function sendWhatsAppOtp({ phone, code }: { phone: string; code: st
     const destination = last10.length === 10 ? `91${last10}` : digits;
 
     const apiKey = process.env.AISENSY_OTP_API_KEY || process.env.AISENSY_API_KEY;
-    const campaignName = process.env.AISENSY_OTP_CAMPAIGN_NAME || process.env.AISENSY_CAMPAIGN_NAME || "otp_verification";
+    const campaignName = process.env.AISENSY_OTP_CAMPAIGN_NAME || process.env.AISENSY_CAMPAIGN_NAME || "kelkar_otp_verification";
     const apiUrl = process.env.AISENSY_API_URL || "https://backend.aisensy.com/campaign/t1/api/v2";
 
     if (!apiKey) {
@@ -145,7 +145,7 @@ export async function sendAppointmentBookingInitiated({
   const cleanDoctorName = (doctorName || "").replace(/^Dr\.?\s+/i, "");
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "appointment_booking_initiated1",
+    campaignName: "kelkar_appointment_booking_initiated1",
     templateParams: [patientName, cleanDoctorName, date, time, mode, clinicName, managerPhone],
     buttons
   });
@@ -157,7 +157,7 @@ export async function sendAppointmentConfirmedPaymentSuccess({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "appointment_confirmed_payment_success",
+    campaignName: "kelkar_appointment_confirmed_payment_success1",
     templateParams: [patientName, doctorName, date, time, mode, clinicName, fee.toString()],
     media: invoiceUrl ? { url: invoiceUrl, filename: "Invoice.pdf" } : undefined
   });
@@ -169,7 +169,7 @@ export async function sendAppointmentReminder({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "appointment_reminder",
+    campaignName: "kelkar_appointment_reminder",
     templateParams: [patientName, doctorName, date, time, mode, clinicName]
   });
 }
@@ -180,7 +180,7 @@ export async function sendAppointmentRescheduled({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "appointment_rescheduled",
+    campaignName: "kelkar_appointment_rescheduled",
     templateParams: [patientName, doctorName, date, time, mode, clinicName, managerPhone]
   });
 }
@@ -191,7 +191,7 @@ export async function sendAppointmentCancelled({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "appointment_cancelled",
+    campaignName: "kelkar_appointment_cancelled",
     templateParams: [patientName, doctorName, date, time, mode, clinicName]
   });
 }
@@ -213,7 +213,7 @@ export async function sendAppointmentCompletedPrescriptionIssued({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "appointment_completed_prescription_issued",
+    campaignName: "kelkar_appointment_completed_prescription_issued",
     templateParams: [patientName, doctorName, date, time],
     media: prescriptionUrl ? { url: prescriptionUrl, filename: "Prescription.pdf" } : undefined
   });
@@ -225,7 +225,7 @@ export async function sendPaymentSuccessful({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "payment_successful",
+    campaignName: "kelkar_payment_successful",
     templateParams: [patientName, amount.toString(), paymentId, paymentFor, location, date, time],
     media: invoiceUrl ? { url: invoiceUrl, filename: "Invoice.pdf" } : undefined
   });
@@ -237,7 +237,7 @@ export async function sendRefundCompleted({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "refund_completed",
+    campaignName: "kelkar_refund_completed",
     templateParams: [patientName, amount.toString(), paymentId, refundId, date, time]
   });
 }
@@ -248,7 +248,7 @@ export async function sendPrescriptionIssued({
 }: any) {
   return sendTemplateMessage({
     recipientId: patientId, phone,
-    campaignName: "prescription_issued",
+    campaignName: "kelkar_prescription_issued",
     templateParams: [patientName, doctorName],
     media: prescriptionUrl ? { url: prescriptionUrl, filename: "Prescription.pdf" } : undefined
   });
@@ -267,7 +267,7 @@ export async function sendAppointmentBookingMessage(appointmentId: string, isPai
     const mongoose = (await import("mongoose")).default;
     const patientModel = mongoose.models.Appointment || mongoose.model("Appointment", new mongoose.Schema({}, { strict: false })); // Use AppointmentModel
     const appointment = await patientModel.findById(appointmentId).populate("patientId").populate("doctorId").exec();
-    
+
     if (!appointment) return;
     const patient = appointment.patientId as any;
     const doctor = appointment.doctorId as any;

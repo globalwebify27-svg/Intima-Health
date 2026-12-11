@@ -3,14 +3,22 @@ import { formatTime12Hour } from "./utils";
 const TEMPLATE_TITLE_MAP: Record<string, string> = {
   appointment_confirmed_payment_success: "Appointment Confirmed",
   appointment_booking_initiated1: "Booking Initiated",
+  kelkar_appointment_booking_initiated1: "Booking Initiated",
   appointment_reminder: "Appointment Reminder",
+  kelkar_appointment_reminder: "Appointment Reminder",
   appointment_rescheduled: "Appointment Rescheduled",
+  kelkar_appointment_rescheduled: "Appointment Rescheduled",
   appointment_cancelled: "Appointment Cancelled",
+  kelkar_appointment_cancelled: "Appointment Cancelled",
   video_consultation_reminder: "Video Consultation Reminder",
   appointment_completed_prescription_issued: "Prescription Ready",
+  kelkar_appointment_completed_prescription_issued: "Prescription Ready",
   payment_successful: "Payment Received",
+  kelkar_payment_successful: "Payment Received",
   refund_completed: "Refund Processed",
+  kelkar_refund_completed: "Refund Processed",
   prescription_issued: "New Digital Prescription",
+  kelkar_prescription_issued: "New Digital Prescription",
 };
 
 function humanizeTime(timeStr?: string): string {
@@ -51,7 +59,8 @@ export function formatNotificationFromTemplate(
         message: `${mode || "Consultation"} with ${doctor || "your doctor"} confirmed for ${date}${t ? ` at ${t}` : ""}${clinicPart}${feePart}.`,
       };
     }
-    case "appointment_booking_initiated1": {
+    case "appointment_booking_initiated1":
+    case "kelkar_appointment_booking_initiated1": {
       const [, doctor, date, time, mode, clinic] = params;
       const t = humanizeTime(time);
       const clinicPart = clinic ? ` at ${clinic}` : "";
@@ -60,7 +69,8 @@ export function formatNotificationFromTemplate(
         message: `${mode || "Walk-in"} booking with ${doctor || "your doctor"} scheduled for ${date}${t ? ` at ${t}` : ""}${clinicPart}.`,
       };
     }
-    case "appointment_reminder": {
+    case "appointment_reminder":
+    case "kelkar_appointment_reminder": {
       const [, doctor, date, time, mode, clinic] = params;
       const t = humanizeTime(time);
       const clinicPart = clinic ? ` (${clinic})` : "";
@@ -69,7 +79,8 @@ export function formatNotificationFromTemplate(
         message: `Reminder: ${mode || "Appointment"} with ${doctor || "your doctor"} on ${date}${t ? ` at ${t}` : ""}${clinicPart}.`,
       };
     }
-    case "appointment_rescheduled": {
+    case "appointment_rescheduled":
+    case "kelkar_appointment_rescheduled": {
       const [, doctor, date, time, mode] = params;
       const t = humanizeTime(time);
       return {
@@ -77,7 +88,8 @@ export function formatNotificationFromTemplate(
         message: `Your ${mode || "appointment"} with ${doctor || "your doctor"} has been rescheduled to ${date}${t ? ` at ${t}` : ""}.`,
       };
     }
-    case "appointment_cancelled": {
+    case "appointment_cancelled":
+    case "kelkar_appointment_cancelled": {
       const [, doctor, date, time, mode] = params;
       const t = humanizeTime(time);
       return {
@@ -93,14 +105,16 @@ export function formatNotificationFromTemplate(
         message: `Upcoming video consultation with ${doctor || "your doctor"} on ${date}${t ? ` at ${t}` : ""}.`,
       };
     }
-    case "appointment_completed_prescription_issued": {
+    case "appointment_completed_prescription_issued":
+    case "kelkar_appointment_completed_prescription_issued": {
       const [, doctor, date] = params;
       return {
         title,
         message: `Consultation with ${doctor || "your doctor"}${date ? ` (${date})` : ""} is complete. Your digital prescription is ready.`,
       };
     }
-    case "payment_successful": {
+    case "payment_successful":
+    case "kelkar_payment_successful": {
       const [, amount, paymentId, paymentFor, , date, time] = params;
       const t = humanizeTime(time);
       return {
@@ -108,14 +122,16 @@ export function formatNotificationFromTemplate(
         message: `Payment of ₹${amount || "0"} received for ${paymentFor || "consultation"}${date ? ` on ${date}` : ""}${t ? ` at ${t}` : ""}${paymentId ? ` (${paymentId})` : ""}.`,
       };
     }
-    case "refund_completed": {
+    case "refund_completed":
+    case "kelkar_refund_completed": {
       const [, amount, , refundId, date] = params;
       return {
         title,
         message: `Refund of ₹${amount || "0"}${refundId ? ` (${refundId})` : ""} processed${date ? ` on ${date}` : ""}.`,
       };
     }
-    case "prescription_issued": {
+    case "prescription_issued":
+    case "kelkar_prescription_issued": {
       const [, doctor] = params;
       return {
         title,
