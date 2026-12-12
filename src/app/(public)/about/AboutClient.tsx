@@ -158,17 +158,17 @@ export default function AboutClient({ initialAboutData, initialClinics, initialD
   const defaultData: AboutDataPayload & { values: ValueItem[]; aboutContent: string } = {
     heroTitle1: "Pioneering Psychiatric &",
     heroTitle2: "Holistic Mental Health Care.",
-    heroSubtitle: "Founded by Dr. Deepak Kelkar, Dr. Kelkar Hospital & Sanmitra Hospital provide four decades of clinical excellence, de-addiction rehabilitation, and government cashless healthcare schemes across Maharashtra.",
+    heroSubtitle: "Founded by Dr. Deepak Kelkar, Kelkar Manas Health Clinic provides four decades of clinical excellence in psychiatric and sexual health care.",
     valuesTitle: "What Drives Us Forward",
     valuesDescription: "Everything we do at Kelkar Hospital is guided by four core principles that ensure every patient receives compassionate, dignified, evidence-based care.",
     values: [
       { icon: "Shield", title: "Clinical Excellence", description: "Backed by 44+ years of rigorous clinical experience, psychiatry qualifications, and cutting-edge evidence-based therapeutics." },
       { icon: "Heart", title: "Compassionate Empathy", description: "A patient-first, judgment-free clinical environment where mental and emotional healing is treated with warmth and dignity." },
-      { icon: "Sparkles", title: "Holistic Rehabilitation", description: "Integrating medical psychiatry, psychotherapy, clinical hypnotherapy, and specialized de-addiction rehabilitation." },
+      { icon: "Sparkles", title: "Holistic Care", description: "Integrating medical psychiatry, psychotherapy, clinical hypnotherapy, and personalized sexual health care." },
       { icon: "Users", title: "Universal Healthcare", description: "Ensuring financial hardship never limits care through free PM-JAY and MJPJAY cashless government scheme treatments." }
     ],
     expertsTitle: "Meet Our Board-Certified Specialists",
-    expertsDescription: "Our clinical protocols and therapeutic consultations are led by experienced psychiatrists, de-addiction experts, and clinical hypnotherapists.",
+    expertsDescription: "Our clinical protocols and therapeutic consultations are led by experienced psychiatrists, sexologists, and clinical hypnotherapists.",
     aboutContent: "Kelkar Hospital, Akola, has been providing comprehensive treatment for all types of mental health and psychiatric disorders in Akola for the past 44 years.<br/><br/>The hospital is led by qualified and experienced psychiatrists, offering scientific and compassionate care for a wide range of mental health conditions.<br/><br/>Associated with Kelkar Hospital is Sanmitra Hospital, where treatment for various mental health conditions is provided free of cost to eligible patients under government health schemes.<br/><br/>Patients who come with the PM-JAY (Ayushman Bharat) Card or are eligible under the Mahatma Jyotiba Phule Jan Arogya Yojana (MJPJAY) can receive treatment free of cost, as per scheme eligibility and approved packages.<br/><br/>The covered services may include psychiatric consultation, medicines, hospitalization, food and accommodation, and ECT (electroconvulsive therapy/shock treatment), as applicable under the government scheme.<br/><br/>Our aim is to ensure that financial difficulties do not become a barrier to receiving appropriate and timely mental healthcare.",
     storyImage: "/images/kelkar_hospital.jpeg"
   };

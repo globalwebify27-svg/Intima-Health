@@ -9,7 +9,17 @@ export async function GET() {
   try {
     await connectDB();
     const [items, logoSetting] = await Promise.all([
-      TreatmentModel.find({ deletedAt: null })
+      TreatmentModel.find({
+        deletedAt: null,
+        slug: {
+          $nin: [
+            "treatment-of-alcohol-addiction",
+            "nicotine-de-addiction",
+            "brown-sugar-de-addiction",
+            "infertility",
+          ],
+        },
+      })
         .select("title slug heroSubtext badge type")
         .lean(),
       SettingModel.findOne({ key: "site_logo" }).lean(),

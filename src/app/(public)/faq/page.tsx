@@ -21,7 +21,7 @@ const DEFAULT_GENERAL_FAQS: { category: string; questions: { q: string; a: strin
       },
       {
         q: "What services are available at Kelkar Manas Health Clinic Clinic?",
-        a: "Kelkar Manas Health Clinic Clinic provides mental health and psychiatric care. Depending on service availability, patients may enquire about consultations for anxiety, depression, panic attacks, phobias, OCD, schizophrenia, bipolar disorder, addiction-related concerns, and sexual health problems. Please contact the hospital to confirm the availability of a specific treatment or specialist."
+        a: "Kelkar Manas Health Clinic provides mental health, psychiatric, and sexual health care. Depending on service availability, patients may enquire about consultations for anxiety, depression, panic attacks, phobias, OCD, schizophrenia, bipolar disorder, and sexual health problems. Please contact the clinic to confirm the availability of a specific treatment or specialist."
       },
       {
         q: "How can I book an appointment?",
@@ -42,7 +42,7 @@ const DEFAULT_GENERAL_FAQS: { category: string; questions: { q: string; a: strin
     questions: [
       {
         q: "What types of mental health conditions are treated?",
-        a: "Care is available for a wide variety of psychiatric conditions, including major depression, generalized anxiety, panic disorder, obsessive-compulsive disorder (OCD), schizophrenia, bipolar disorder, de-addiction (alcohol and substance dependence), and child and adolescent behavioral difficulties."
+        a: "Care is available for a wide variety of psychiatric conditions, including major depression, generalized anxiety, panic disorder, obsessive-compulsive disorder (OCD), schizophrenia, bipolar disorder, and child and adolescent behavioral difficulties."
       },
       {
         q: "Is counselling or therapy available in addition to medication?",
@@ -53,8 +53,8 @@ const DEFAULT_GENERAL_FAQS: { category: string; questions: { q: string; a: strin
         a: "Repetitive Transcranial Magnetic Stimulation (rTMS) is a non-invasive neuromodulation technique used in selected patients with treatment-resistant depression, OCD, and other indications. Please check directly with the hospital regarding current rTMS availability and clinical suitability."
       },
       {
-        q: "Are de-addiction and rehabilitation services provided?",
-        a: "Yes. Outpatient and inpatient de-addiction care for alcohol, nicotine, and other substances is offered across our hospital network, including Sanmitra Manas Hospital and Ashakiran Rehabilitation Centre."
+        q: "Are confidential sexual health consultations provided?",
+        a: "Yes. Confidential in-clinic consultations for sexual health and emotional well-being are offered at our Baner and Bhosari, Pune clinics."
       }
     ]
   },

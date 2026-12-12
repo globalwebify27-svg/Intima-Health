@@ -294,7 +294,7 @@ export default function TreatmentsPage() {
                 <span className="text-xs font-bold uppercase tracking-wider text-primary">Department of Psychiatry & Psychology</span>
                 <h2 className="text-3xl md:text-4xl font-serif mt-2 mb-4">Mental Health Treatments</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Evidence-based psychiatric assessments, medical management, psychotherapy, and de-addiction programs tailored to individual clinical requirements.
+                  Evidence-based psychiatric assessments, medical management, psychotherapy, and sexual health programs tailored to individual clinical requirements.
                 </p>
               </div>
 

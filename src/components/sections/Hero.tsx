@@ -83,7 +83,7 @@ export function Hero() {
               At KELKAR MANAS HEALTH CLINIC, we believe that mental health is an essential
               part of overall well-being. Our goal is to provide compassionate, confidential
               and professional care to individuals and families experiencing mental health
-              challenges, emotional difficulties, addiction-related concerns and selected
+              challenges, emotional difficulties, stress-related concerns and selected
               sexual health problems.
             </motion.p>
 

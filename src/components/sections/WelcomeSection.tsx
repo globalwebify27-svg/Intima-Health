@@ -33,7 +33,7 @@ export function WelcomeSection() {
 
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground leading-[1.15] mb-4">
                   KELKAR MANAS <br />
-                  <span className="text-primary">HEALTH CARE</span>
+                  <span className="text-primary">HEALTH CLINIC</span>
                 </h2>
 
                 <div className="h-1 w-14 bg-gradient-to-r from-primary to-secondary rounded-full mb-6" />
