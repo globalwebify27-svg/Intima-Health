@@ -73,7 +73,7 @@ export function WelcomeSection() {
 
             {/* Paragraph 3: Closing Reassurance */}
             <p className="text-base sm:text-lg text-muted-foreground font-medium leading-relaxed">
-              Whether you are seeking help for anxiety, depression, addiction, sleep difficulties or other psychological concerns, our team can help you understand the next steps.
+              Whether you are seeking help for anxiety, depression, sleep difficulties or sexual health concerns, our team can help you understand the next steps.
             </p>
           </motion.div>
 

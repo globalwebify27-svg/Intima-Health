@@ -8,9 +8,9 @@ import { Metadata } from "next";
 export const revalidate = 120; // Cache for 2 minutes (Incremental Static Regeneration)
 
 export const metadata: Metadata = {
-  title: "About Us | Dr. Kelkar Hospital Akola & Nagpur",
+  title: "About Us | Kelkar Manas Health Clinic, Pune",
   description:
-    "Learn about Dr. Deepak Kelkar, Dr. Kelkar Hospital, and Sanmitra Hospital. Over 44 years of psychiatric care, cashless scheme treatments, and clinical excellence.",
+    "Dr. Deepak Kelkar provides psychiatric and sexual health care through clinics in Baner and Bhosari, Pune.",
 };
 
 export default async function AboutPage() {

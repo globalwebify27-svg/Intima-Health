@@ -125,10 +125,10 @@ export default async function HIPAAPage() {
                     <p className="font-semibold text-[#4A154B] mb-1">Health Privacy Concerns?</p>
                     <p className="text-gray-600 mb-2">Contact our designated Privacy &amp; Grievance Officer.</p>
                     <a
-                      href="tel:+917030414140"
+                      href="tel:+918484931874"
                       className="inline-flex items-center gap-1.5 text-purple-700 font-bold hover:underline"
                     >
-                      <Phone className="w-3.5 h-3.5" /> +91 7030414140
+                      <Phone className="w-3.5 h-3.5" /> +91 8484931874
                     </a>
                   </div>
                 </div>
@@ -540,10 +540,10 @@ export default async function HIPAAPage() {
                       <span>Phone</span>
                     </div>
                     <a
-                      href="tel:+917030414140"
+                      href="tel:+918484931874"
                       className="text-sm font-semibold text-[#4A154B] hover:underline inline-flex items-center gap-1"
                     >
-                      +91 7030414140
+                      +91 8484931874
                     </a>
                   </div>
 
@@ -573,7 +573,7 @@ export default async function HIPAAPage() {
                     <p className="text-xs text-gray-600 flex flex-wrap items-center gap-3">
                       <span>Email: <a href="mailto:kelkarmanashealthcare@gmail.com" className="text-purple-700 font-semibold hover:underline">kelkarmanashealthcare@gmail.com</a></span>
                       <span>•</span>
-                      <span>Phone: <a href="tel:+917030414140" className="text-purple-700 font-semibold hover:underline">+91 7030414140</a></span>
+                      <span>Phone: <a href="tel:+918484931874" className="text-purple-700 font-semibold hover:underline">+91 8484931874</a></span>
                     </p>
                   </div>
                 </div>

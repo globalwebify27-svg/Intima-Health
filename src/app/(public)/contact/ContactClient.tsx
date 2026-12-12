@@ -221,9 +221,9 @@ export default function ContactClient({ initialContent }: ContactClientProps) {
                   <motion.div variants={fadeIn} className="flex items-start gap-4 bg-muted/50 p-6 rounded-2xl border border-border">
                     <ShieldCheck className="w-8 h-8 text-emerald-600 shrink-0" />
                     <div>
-                      <h4 className="font-semibold text-base mb-1 text-emerald-700">100% Confidential</h4>
+                      <h4 className="font-semibold text-base mb-1 text-emerald-700">Confidential</h4>
                       <p className="text-muted-foreground text-sm">
-                        All communications are securely encrypted and protected under strict clinical standards.
+                        Your enquiry is kept private, subject to applicable legal requirements.
                       </p>
                     </div>
                   </motion.div>

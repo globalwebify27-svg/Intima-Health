@@ -42,8 +42,8 @@ const causes = [
 const treatments = [
   {
     icon: Pill,
-    title: "PDE5 Inhibitors",
-    description: "Clinically proven oral medications like Sildenafil (Viagra) and Tadalafil (Cialis) that improve blood flow to the penis."
+    title: "Medical Evaluation",
+    description: "Prescription medicines may be recommended after a medical evaluation of the cause."
   },
   {
     icon: ShieldCheck,

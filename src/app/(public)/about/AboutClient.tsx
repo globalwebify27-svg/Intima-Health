@@ -205,7 +205,7 @@ export default function AboutClient({ initialAboutData, initialClinics, initialD
             >
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-6 border border-primary/20">
                 <Sparkles className="w-4 h-4 text-primary" />
-                <span>44+ Years of Clinical Psychiatric Care</span>
+                <span>Over 44 Years of Clinical Psychiatric Experience</span>
               </div>
               
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-medium tracking-tight text-foreground leading-[1.15] mb-6">
@@ -305,7 +305,7 @@ export default function AboutClient({ initialAboutData, initialClinics, initialD
                   Government Scheme Coverage
                 </div>
                 <h3 className="text-2xl font-serif font-bold text-foreground mb-3">
-                  100% Free Treatment under PM-JAY &amp; MJPJAY
+                  Cashless treatment with Ayushman Card is available for eligible patients at participating centres, subject to scheme rules (not applicable at Baner and Bhosari clinics unless confirmed).
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                   At Sanmitra Hospital (associated with Kelkar Hospital), eligible patients receive full psychiatric and healthcare treatment at zero out-of-pocket cost under Maharashtra and National healthcare schemes.

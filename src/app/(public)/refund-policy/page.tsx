@@ -122,10 +122,10 @@ export default async function RefundPolicyPage() {
                     <p className="font-semibold text-[#4A154B] mb-1">Need to Reschedule?</p>
                     <p className="text-gray-600 mb-2">Our support desk will assist you with available consultation slots.</p>
                     <a
-                      href="tel:+917030414140"
+                      href="tel:+918484931874"
                       className="inline-flex items-center gap-1.5 text-purple-700 font-bold hover:underline"
                     >
-                      <Phone className="w-3.5 h-3.5" /> +91 7030414140
+                      <Phone className="w-3.5 h-3.5" /> +91 8484931874
                     </a>
                   </div>
                 </div>
@@ -386,11 +386,11 @@ export default async function RefundPolicyPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-gray-100">
                   <a
-                    href="tel:+917030414140"
+                    href="tel:+918484931874"
                     className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#4A154B] text-white font-semibold text-sm hover:bg-[#3B113C] transition-colors"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Call Support: +91 7030414140</span>
+                    <span>Call Support: +91 8484931874</span>
                   </a>
                   <a
                     href="mailto:kelkarmanashealthcare@gmail.com?subject=Appointment%20Rescheduling%20Request"

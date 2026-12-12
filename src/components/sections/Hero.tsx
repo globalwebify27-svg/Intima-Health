@@ -71,7 +71,7 @@ export function Hero() {
             <motion.h1 variants={itemVariants} className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-foreground leading-[1.12] mb-5">
               Expert Sexual Health &amp; Psychiatric Care at <br />
               <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient">
-                KELKAR MANAS HEALTH CARE
+                KELKAR MANAS HEALTH CLINIC
               </span>
             </motion.h1>
             {/* 
@@ -80,7 +80,7 @@ export function Hero() {
             </motion.p> */}
 
             <motion.p variants={itemVariants} className="text-sm sm:text-lg text-muted-foreground mb-10 max-w-xl font-medium leading-relaxed">
-              At KELKAR MANAS HEALTH CARE, we believe that mental health is an essential
+              At KELKAR MANAS HEALTH CLINIC, we believe that mental health is an essential
               part of overall well-being. Our goal is to provide compassionate, confidential
               and professional care to individuals and families experiencing mental health
               challenges, emotional difficulties, addiction-related concerns and selected

@@ -237,7 +237,7 @@ export function generatePatientReminderEmail(data: ReminderEmailData): { subject
     </div>
 
     <p style="font-size: 12px; color: #8F7D8F; text-align: center; margin: 0;">
-      Need assistance or need to reschedule? Call our patient helpline at <a href="tel:+917030414140" style="color: #7A2E7A; font-weight: 700; text-decoration: none;">+91 7030414140</a>.
+      Need assistance or need to reschedule? Call our patient helpline at <a href="tel:+918484931874" style="color: #7A2E7A; font-weight: 700; text-decoration: none;">+91 8484931874</a>.
     </p>
   `;
 

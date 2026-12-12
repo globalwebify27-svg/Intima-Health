@@ -33,9 +33,9 @@ const faqs = [
       "Patient information is handled with appropriate confidentiality, subject to applicable laws and necessary safety exceptions.",
   },
   {
-    question: "Does the hospital provide addiction treatment?",
+    question: "How do I book a confidential consultation?",
     answer:
-      "Contact the hospital to confirm available assessment, treatment and rehabilitation options for your specific needs.",
+      "You can book an in-clinic appointment directly on our website or contact our Baner or Bhosari clinic by phone for assistance.",
   },
   {
     question: "Can I consult a professional about sexual health concerns?",

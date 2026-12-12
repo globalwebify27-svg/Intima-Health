@@ -210,13 +210,13 @@ export default function FaqClient({ initialFaqs }: FaqClientProps) {
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <a
-                  href="tel:+917030414140"
+                  href="tel:+918484931874"
                   className={cn(
                     buttonVariants({ size: "lg" }),
                     "rounded-full px-8 font-bold shadow-md shadow-primary/20"
                   )}
                 >
-                  Call +91 7030414140
+                  Call +91 8484931874
                 </a>
                 <Link
                   href="/contact"

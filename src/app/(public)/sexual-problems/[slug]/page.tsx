@@ -6,7 +6,7 @@ import { Metadata } from "next";
 import { cache } from "react";
 import { SEXUAL_PROBLEM_SLUGS, getFallbackTreatment } from "@/constants/defaultTreatments";
 
-export const revalidate = 120; // Revalidate at most every 2 minutes (ISR)
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   const staticParams = SEXUAL_PROBLEM_SLUGS.map((slug) => ({ slug }));
@@ -41,17 +41,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const treatment = await getTreatment(resolvedParams.slug);
   
   if (!treatment) {
-    return { title: "Topic Not Found | Intima Health" };
+    return { title: "Topic Not Found | Kelkar Manas Health Clinic" };
   }
 
   return {
-    title: `${treatment.title} | Intima Health`,
+    title: `${treatment.title} | Kelkar Manas Health Clinic`,
     description: treatment.heroSubtext,
   };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
+  if (["treatment-of-alcohol-addiction", "nicotine-de-addiction", "brown-sugar-de-addiction", "infertility"].includes(resolvedParams.slug)) {
+    notFound();
+  }
   const treatment = await getTreatment(resolvedParams.slug);
   
   if (!treatment) {

@@ -83,21 +83,6 @@ export const NAV_ITEMS: NavGroupItem[] = [
         description: "Structured psychotherapy to reframe thoughts.",
       },
       {
-        title: "Treatment of Alcohol Addiction",
-        href: "/treatments/treatment-of-alcohol-addiction",
-        description: "Inpatient rehabilitation & detox programs.",
-      },
-      {
-        title: "Nicotine De-Addiction",
-        href: "/treatments/nicotine-de-addiction",
-        description: "Tobacco & smoking cessation support.",
-      },
-      {
-        title: "Brown Sugar De-Addiction",
-        href: "/treatments/brown-sugar-de-addiction",
-        description: "Residential opioid dependence rehab.",
-      },
-      {
         title: "Treatment Available for Sexual Health Problems",
         href: "/sexual-problems",
         description: "Confidential sexual health consultations.",
@@ -144,11 +129,6 @@ export const NAV_ITEMS: NavGroupItem[] = [
         title: "Masturbation Habit",
         href: "/sexual-problems/masturbation-habit",
         description: "Myths, guidance & behavioral counseling.",
-      },
-      {
-        title: "Infertility",
-        href: "/sexual-problems/infertility",
-        description: "Diagnostic evaluation and support.",
       },
       {
         title: "Homosexuality Counseling",

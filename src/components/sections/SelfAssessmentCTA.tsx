@@ -62,7 +62,7 @@ export function SelfAssessmentCTA() {
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
               </Button>
 
-              <a href="tel:+917030414140" className="w-full sm:w-auto">
+              <a href="tel:+918484931874" className="w-full sm:w-auto">
                 <Button
                   size="lg"
                   variant="outline"

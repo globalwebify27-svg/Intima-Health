@@ -52,7 +52,7 @@ export const REHAB_CENTRES: RehabCentre[] = [
       "Focus on holistic healing and rehabilitation"
     ],
     address: "Near Kelkar Hospital, RAMDAS PETH, Akola",
-    phones: ["+91 7030414140", "+91 8805097227"],
+    phones: ["+91 8484931874", "+91 8805097227"],
     googleMapQuery: "Ashakiran Hospital, Ramdas Peth, Akola, Maharashtra",
     googleMapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.381283679869!2d77.00192537525282!3d20.70014098086817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd7299c8f0f0001%3A0x6b8d279cf48c3b77!2sKelkar%20Hospital!5e0!3m2!1sen!2sin!4v1792666800000!5m2!1sen!2sin",
@@ -109,7 +109,7 @@ export const REHAB_CENTRES: RehabCentre[] = [
     closingWellnessNote:
       "Mental health is just as important as physical health. Sanmitra Manas Hospital’s initiative under the Mahatma Phule Jan Arogya Yojana is a golden opportunity for individuals struggling with mental health conditions to receive advanced, effective treatments—free of cost.",
     address: "Near Kelkar Hospital, RAMDAS PETH, Akola",
-    phones: ["+91 7030414140", "+91 8805097227"],
+    phones: ["+91 8484931874", "+91 8805097227"],
     googleMapQuery: "Sanmitra Hospital, Ramdas Peth, Akola, Maharashtra",
     googleMapEmbed:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.381283679869!2d77.00192537525282!3d20.70014098086817!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd7299c8f0f0001%3A0x6b8d279cf48c3b77!2sKelkar%20Hospital!5e0!3m2!1sen!2sin!4v1792666800000!5m2!1sen!2sin",

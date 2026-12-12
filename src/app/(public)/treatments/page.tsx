@@ -116,7 +116,7 @@ export const MENTAL_HEALTH_TREATMENTS = [
     title: "Schizophrenia Treatment",
     slug: "schizophrenia",
     description: "Comprehensive psychiatric care and family counseling to manage altered perceptions, thoughts, and behaviors.",
-    features: ["Antipsychotic Management", "Rehabilitation Support", "Family Counseling"],
+    features: ["Long-term Medication Review", "Family Counselling"],
     icon: Activity,
     color: "bg-violet-600 text-white"
   },
@@ -135,30 +135,6 @@ export const MENTAL_HEALTH_TREATMENTS = [
     features: ["Thought Restructuring", "Behavioral Activation", "Practical Coping Skills"],
     icon: ClipboardList,
     color: "bg-indigo-600 text-white"
-  },
-  {
-    title: "Treatment of Alcohol Addiction",
-    slug: "treatment-of-alcohol-addiction",
-    description: "Medically supervised detoxification, inpatient rehabilitation at Ashakiran Centre & Sanmitra Hospital, and relapse prevention.",
-    features: ["Inpatient Rehabilitation", "Ashakiran & Sanmitra Centres", "Ayushman Card Eligible"],
-    icon: FlaskConical,
-    color: "bg-orange-600 text-white"
-  },
-  {
-    title: "Nicotine De-Addiction",
-    slug: "nicotine-de-addiction",
-    description: "Structured cessation programs, craving management, and behavioral counseling to overcome smoking and tobacco dependence.",
-    features: ["Craving Control Protocols", "Nicotine Replacement Advice", "Habit Cessation"],
-    icon: ShieldAlert,
-    color: "bg-red-600 text-white"
-  },
-  {
-    title: "Brown Sugar De-Addiction",
-    slug: "brown-sugar-de-addiction",
-    description: "Dedicated residential and medical rehabilitation for severe opioid and brown sugar dependence.",
-    features: ["Supervised Medical Detox", "Residential Care", "Relapse Aftercare"],
-    icon: Pill,
-    color: "bg-slate-700 text-white"
   },
   {
     title: "Treatment Available for Sexual Health Problems",
@@ -275,7 +251,7 @@ export default function TreatmentsPage() {
             </h1>
 
             <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto">
-              Comprehensive psychiatric care, psychotherapy, addiction recovery, and confidential sexual health support delivered by qualified medical specialists.
+              Comprehensive psychiatric care, psychotherapy and sexual health services delivered by qualified medical specialists.
             </p>
 
             {/* Separate Tabs for Mental Health and Sexual Problems */}

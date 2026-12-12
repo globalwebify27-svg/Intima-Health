@@ -174,7 +174,7 @@ export function GoogleReviewsSection() {
               />
             </svg>
             <span className="text-xs font-bold tracking-wide text-foreground uppercase">
-              Google Maps Verified Clinic
+              Patient Reviews on Google Maps
             </span>
           </div>
 
@@ -404,7 +404,6 @@ export function GoogleReviewsSection() {
                     <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" /> Baner Clinic
                     </span>
-                    <Badge className="bg-emerald-600 text-white text-[10px] font-bold">Verified on Google</Badge>
                   </div>
                   <h3 className="text-lg font-bold text-foreground">Kelkar Manas Health Clinic</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
@@ -435,7 +434,6 @@ export function GoogleReviewsSection() {
                     <span className="text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5" /> Bhosari Clinic
                     </span>
-                    <Badge className="bg-emerald-600 text-white text-[10px] font-bold">Verified on Google</Badge>
                   </div>
                   <h3 className="text-lg font-bold text-foreground">Kelkar Manas Healthcare</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">

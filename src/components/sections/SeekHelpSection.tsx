@@ -8,7 +8,6 @@ const indicators = [
   "Excessive worry, recurring panic attacks or intense fear.",
   "Difficulty sleeping or managing everyday responsibilities.",
   "Repeated unwanted thoughts or compulsive behaviours.",
-  "Alcohol or substance use that is affecting health, work or relationships.",
   "Significant mood changes, confusion or unusual experiences.",
   "Sexual health concerns causing distress or affecting relationships.",
   "Emotional or behavioural difficulties in children or adolescents.",

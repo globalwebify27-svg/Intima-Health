@@ -14,14 +14,15 @@ import { HomeFaqSection } from "@/components/sections/HomeFaqSection";
 export const metadata: Metadata = {
   title: "KELKAR MANAS HEALTH CARE | Mental Health & Psychiatric Care",
   description:
-    "Learn about mental health, psychiatric consultation, counselling, addiction treatment and selected sexual health services at KELKAR MANAS HEALTH CARE. Contact us for appointment information.",
+    "Confidential sexual health consultation and psychiatric care in Baner and Bhosari, Pune. Book an appointment with a qualified specialist.",
   keywords: [
     "KELKAR MANAS HEALTH CARE",
     "mental health care",
     "psychiatric consultation",
     "depression treatment",
     "anxiety treatment",
-    "de-addiction services",
+    "sexologist Baner Pune",
+    "sexual health clinic Pune",
     "counselling",
     "sexual health consultation",
   ],

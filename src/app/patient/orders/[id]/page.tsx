@@ -204,7 +204,7 @@ export default function PatientOrderDetailPage({ params }: { params: Promise<{ i
 
   // Clinic & Support contact
   const clinic = typeof order.clinicId === "object" && order.clinicId ? order.clinicId : null;
-  const supportPhone = clinic?.phone || "+91 7030414140";
+  const supportPhone = clinic?.phone || "+91 8484931874";
   const cleanPhone = supportPhone.replace(/[^0-9+]/g, "");
 
   return (

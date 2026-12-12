@@ -42,7 +42,7 @@ export function Footer() {
                 KELKAR MANAS <span className="text-white/60 font-semibold text-lg block sm:inline">HEALTH CARE</span>
               </span>
               <p className="text-xs font-semibold text-white/70 mb-4 tracking-wider uppercase">
-                Expert Care for Sexual Health, Emotional Well-being &amp; Addiction Recovery
+                Expert Care for Sexual Health &amp; Emotional Well-being
               </p>
               
               <div className="text-sm text-white/80 leading-relaxed font-medium mb-4 space-y-1">
@@ -151,7 +151,6 @@ export function Footer() {
                 <li><Link href="/treatments/treatment-of-depression" className="hover:text-white transition-colors">Depression</Link></li>
                 <li><Link href="/treatments/treatment-of-anxiety" className="hover:text-white transition-colors">Anxiety &amp; Panic</Link></li>
                 <li><Link href="/treatments/treatment-of-ocd" className="hover:text-white transition-colors">OCD Care</Link></li>
-                <li><Link href="/treatments/treatment-of-alcohol-addiction" className="hover:text-white transition-colors">De-Addiction</Link></li>
                 <li><Link href="/sexual-problems" className="hover:text-white transition-colors">Sexual Problems</Link></li>
               </ul>
             </div>
@@ -162,6 +161,7 @@ export function Footer() {
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/doctors" className="hover:text-white transition-colors">Specialist Doctors</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
+                <li><Link href="/blogs" className="hover:text-white transition-colors">Blogs</Link></li>
                 <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               </ul>
             </div>

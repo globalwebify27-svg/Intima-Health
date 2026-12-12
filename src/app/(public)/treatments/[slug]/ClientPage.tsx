@@ -128,7 +128,7 @@ export default function ClientPage({ data, hospitals }: { data: any; hospitals?:
           </div>
 
           <div className="space-y-3 sm:space-y-4">
-            {data.treatments?.map((treatment: any, idx: number) => (
+            {data.treatments?.filter((t: any) => !t?.title?.toLowerCase().includes("modern medicines")).map((treatment: any, idx: number) => (
               <div key={idx} className="bg-background p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-border flex gap-3 sm:gap-4 items-start shadow-xs">
                 <div className="mt-0.5 shrink-0">
                   <CheckCircle2 className="w-5 h-5 text-primary" />
@@ -159,7 +159,7 @@ export default function ClientPage({ data, hospitals }: { data: any; hospitals?:
               {data.cta?.headline || "Start Your Journey to Recovery"}
             </h2>
             <p className="text-lg text-primary-foreground/80 mb-8">
-              {data.cta?.subtext || "Consult with Dr. Deepak Kelkar and our senior clinical team. 100% private and confidential."}
+              {data.cta?.subtext || "Consult with Dr. Deepak Kelkar and our senior clinical team. Private and confidential."}
             </p>
             <BookNowButton className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "w-full sm:w-auto rounded-full px-8 sm:px-10 py-3.5 sm:py-5 text-sm sm:text-base font-bold shadow-xl hover:scale-105 transition-transform justify-center")}>
               {data.cta?.buttonText || "Book Consultation Now"}

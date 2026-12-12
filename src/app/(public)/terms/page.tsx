@@ -129,10 +129,10 @@ export default async function TermsPage() {
                     <p className="font-semibold text-[#4A154B] mb-1">Questions Regarding Terms?</p>
                     <p className="text-gray-600 mb-2">Our clinic administrative desk is available to assist you.</p>
                     <a
-                      href="tel:+917030414140"
+                      href="tel:+918484931874"
                       className="inline-flex items-center gap-1.5 text-purple-700 font-bold hover:underline"
                     >
-                      <Phone className="w-3.5 h-3.5" /> +91 7030414140
+                      <Phone className="w-3.5 h-3.5" /> +91 8484931874
                     </a>
                   </div>
                 </div>
@@ -652,10 +652,10 @@ export default async function TermsPage() {
                       <span>Phone</span>
                     </div>
                     <a
-                      href="tel:+917030414140"
+                      href="tel:+918484931874"
                       className="text-sm font-semibold text-[#4A154B] hover:underline inline-flex items-center gap-1"
                     >
-                      +91 7030414140
+                      +91 8484931874
                     </a>
                   </div>
 

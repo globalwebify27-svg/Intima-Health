@@ -53,13 +53,6 @@ const services = [
     href: "/treatments/schizophrenia",
   },
   {
-    id: "addiction-services",
-    title: "Addiction & De-Addiction Services",
-    description: "Support for people experiencing alcohol, nicotine and other substance-use problems, with treatment based on individual needs.",
-    icon: ShieldCheck,
-    href: "/treatments/treatment-of-alcohol-addiction",
-  },
-  {
     id: "child-adolescent-mental-health",
     title: "Child & Adolescent Mental Health",
     description: "Assessment and guidance for emotional, behavioural and developmental concerns in children and adolescents.",
