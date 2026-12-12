@@ -39,7 +39,7 @@ export function Footer() {
             {/* Hospital Contact Info Column */}
             <div className="col-span-2 md:col-span-5 lg:col-span-5">
               <span className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-1 block">
-                KELKAR MANAS <span className="text-white/60 font-semibold text-lg block sm:inline">HEALTH CARE</span>
+                KELKAR MANAS <span className="text-white/60 font-semibold text-lg block sm:inline">HEALTH CLINIC</span>
               </span>
               <p className="text-xs font-semibold text-white/70 mb-4 tracking-wider uppercase">
                 Expert Care for Sexual Health &amp; Emotional Well-being
