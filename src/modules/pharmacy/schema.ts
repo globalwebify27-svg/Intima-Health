@@ -44,7 +44,7 @@ const ProductSchema = new Schema<IProduct>({
   dosageForm: { type: String, default: "Tablet" },
   packSize: { type: String, default: "1 Strip" },
   composition: { type: String, default: "" },
-  manufacturer: { type: String, default: "Kelkar Manas Health Care" },
+  manufacturer: { type: String, default: "Kelkar Manas Health Clinic" },
   isRestrictedDelivery: { type: Boolean, default: false },
   stock: { type: Number, required: true, default: 0 },
   status: { type: String, enum: ["In Stock", "Low Stock", "Out of Stock"], default: "In Stock" },

@@ -22,12 +22,12 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Kelkar Manas Health Care",
+  title: "Terms & Conditions | Kelkar Manas Health Clinic",
   description:
-    "Read the official Terms & Conditions for Kelkar Manas Health Care. Understand appointment booking procedures, clinical disclaimers, fees, online consultations, and patient responsibilities.",
+    "Read the official Terms & Conditions for Kelkar Manas Health Clinic. Understand appointment booking procedures, clinical disclaimers, fees, online consultations, and patient responsibilities.",
   keywords: [
     "Terms and Conditions",
-    "Kelkar Manas Health Care terms",
+    "Kelkar Manas Health Clinic terms",
     "Appointment booking terms",
     "Medical disclaimer",
     "Psychiatric consultation terms Thane",
@@ -76,7 +76,7 @@ export default async function TermsPage() {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-purple-100 text-xs md:text-sm font-medium mb-5 shadow-sm">
             <Scale className="w-4 h-4 text-purple-300" />
-            <span>Legal Agreement · Kelkar Manas Health Care</span>
+            <span>Legal Agreement · Kelkar Manas Health Clinic</span>
           </div>
 
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4">
@@ -171,7 +171,7 @@ export default async function TermsPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700">
                   <p>
-                    Welcome to <strong>Kelkar Manas Health Care</strong> (“we,” “our,” or “us”). These Terms &amp; Conditions govern your access to and use of our website, appointment booking facilities, online communications, and healthcare-related services offered through our clinic.
+                    Welcome to <strong>Kelkar Manas Health Clinic</strong> (“we,” “our,” or “us”). These Terms &amp; Conditions govern your access to and use of our website, appointment booking facilities, online communications, and healthcare-related services offered through our clinic.
                   </p>
                   <p>
                     By accessing this website or using our services, you agree to these Terms &amp; Conditions. If you do not agree with any part of these terms, please discontinue use of the website.
@@ -194,7 +194,7 @@ export default async function TermsPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700">
                   <p>
-                    This website is intended to provide general information about Kelkar Manas Health Care, its services, appointment procedures, and relevant healthcare information.
+                    This website is intended to provide general information about Kelkar Manas Health Clinic, its services, appointment procedures, and relevant healthcare information.
                   </p>
                   <p>
                     Information published on this website is for educational and informational purposes. It is not a substitute for an individual medical consultation, professional assessment, diagnosis, or treatment.
@@ -445,7 +445,7 @@ export default async function TermsPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700">
                   <p>
-                    Unless otherwise stated, the website content, including text, graphics, logos, designs, photographs, videos, and other materials, is owned by Kelkar Manas Health Care or used with appropriate permission.
+                    Unless otherwise stated, the website content, including text, graphics, logos, designs, photographs, videos, and other materials, is owned by Kelkar Manas Health Clinic or used with appropriate permission.
                   </p>
                   <p>
                     You may access and use this content for personal, non-commercial informational purposes.
@@ -528,7 +528,7 @@ export default async function TermsPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700">
                   <p>
-                    To the extent permitted by applicable law, Kelkar Manas Health Care will not be responsible for losses arising solely from reliance on general website information without obtaining appropriate professional advice, interruptions beyond our reasonable control, or the independent acts of third-party platforms.
+                    To the extent permitted by applicable law, Kelkar Manas Health Clinic will not be responsible for losses arising solely from reliance on general website information without obtaining appropriate professional advice, interruptions beyond our reasonable control, or the independent acts of third-party platforms.
                   </p>
                   <p>
                     Nothing in these Terms &amp; Conditions excludes or limits liability where such exclusion or limitation is prohibited by applicable law, including any applicable consumer protections or professional obligations.
@@ -630,7 +630,7 @@ export default async function TermsPage() {
                       <span>Organisation</span>
                     </div>
                     <p className="text-base font-semibold text-gray-900">
-                      Kelkar Manas Health Care
+                      Kelkar Manas Health Clinic
                     </p>
                   </div>
 

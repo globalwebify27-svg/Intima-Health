@@ -22,13 +22,13 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Refund and Cancellation Policy | Kelkar Manas Health Care",
+  title: "Refund and Cancellation Policy | Kelkar Manas Health Clinic",
   description:
-    "Read the official Refund and Cancellation Policy of Kelkar Manas Health Care. Learn about consultation bookings, rescheduling guidelines, no-show terms, and technical issue policies.",
+    "Read the official Refund and Cancellation Policy of Kelkar Manas Health Clinic. Learn about consultation bookings, rescheduling guidelines, no-show terms, and technical issue policies.",
   keywords: [
     "Refund Policy",
     "Cancellation Policy",
-    "Kelkar Manas Health Care refund",
+    "Kelkar Manas Health Clinic refund",
     "Appointment rescheduling Thane",
     "Psychiatric consultation cancellation",
   ],
@@ -69,7 +69,7 @@ export default async function RefundPolicyPage() {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-purple-100 text-xs md:text-sm font-medium mb-5 shadow-sm">
             <RotateCcw className="w-4 h-4 text-purple-300" />
-            <span>Booking &amp; Payment Terms · Kelkar Manas Health Care</span>
+            <span>Booking &amp; Payment Terms · Kelkar Manas Health Clinic</span>
           </div>
 
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4">
@@ -77,7 +77,7 @@ export default async function RefundPolicyPage() {
           </h1>
 
           <p className="text-purple-100/90 text-base md:text-lg max-w-3xl leading-relaxed mb-8">
-            At Kelkar Manas Health Care, appointments are scheduled in advance to ensure that patients receive timely and professional care. Please read our Refund and Cancellation Policy carefully before making a booking or payment.
+            At Kelkar Manas Health Clinic, appointments are scheduled in advance to ensure that patients receive timely and professional care. Please read our Refund and Cancellation Policy carefully before making a booking or payment.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 md:gap-4 text-xs md:text-sm text-purple-200">
@@ -87,7 +87,7 @@ export default async function RefundPolicyPage() {
             </div>
             <div className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 rounded-lg border border-white/10">
               <Building2 className="w-4 h-4 text-purple-300" />
-              <span>Organisation: <strong>Kelkar Manas Health Care</strong></span>
+              <span>Organisation: <strong>Kelkar Manas Health Clinic</strong></span>
             </div>
           </div>
         </div>
@@ -249,7 +249,7 @@ export default async function RefundPolicyPage() {
                     If a patient fails to attend a scheduled appointment without prior notice, the booking may be treated as a no-show.
                   </p>
                   <p>
-                    No monetary refund will be provided for a missed appointment, except where required by applicable law. Rescheduling may be considered at the discretion of Kelkar Manas Health Care, subject to availability and the applicable booking terms.
+                    No monetary refund will be provided for a missed appointment, except where required by applicable law. Rescheduling may be considered at the discretion of Kelkar Manas Health Clinic, subject to availability and the applicable booking terms.
                   </p>
                   <p className="text-sm text-gray-600 bg-gray-50 p-3.5 rounded-xl border border-gray-200">
                     Patients arriving late may receive a shortened session or may need to request another appointment, depending on the doctor&apos;s availability.
@@ -269,7 +269,7 @@ export default async function RefundPolicyPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700 text-sm md:text-base">
                   <p>
-                    If Kelkar Manas Health Care or the assigned doctor cancels an appointment, the patient will ordinarily be offered an alternative appointment without an additional consultation fee.
+                    If Kelkar Manas Health Clinic or the assigned doctor cancels an appointment, the patient will ordinarily be offered an alternative appointment without an additional consultation fee.
                   </p>
                   <p className="text-sm text-gray-600 bg-purple-50/50 p-3.5 rounded-xl border border-purple-100">
                     If rescheduling is not possible, or the service cannot be provided as agreed, the matter will be reviewed and an appropriate remedy, including a refund where required by applicable law, will be provided.
@@ -357,7 +357,7 @@ export default async function RefundPolicyPage() {
                   </div>
                 </div>
                 <p className="text-gray-700 mb-4 text-sm md:text-base">
-                  To request an appointment change, please contact Kelkar Manas Health Care through the official contact details listed on our website.
+                  To request an appointment change, please contact Kelkar Manas Health Clinic through the official contact details listed on our website.
                 </p>
 
                 <div className="bg-[#FAF9F6] p-5 rounded-xl border border-gray-200/80 mb-6">
@@ -413,7 +413,7 @@ export default async function RefundPolicyPage() {
                   </h2>
                 </div>
                 <p className="text-gray-700 text-sm md:text-base">
-                  Kelkar Manas Health Care may update this policy when necessary to reflect changes in services or applicable legal requirements. The latest version will be published on our website.
+                  Kelkar Manas Health Clinic may update this policy when necessary to reflect changes in services or applicable legal requirements. The latest version will be published on our website.
                 </p>
               </div>
 
@@ -437,7 +437,7 @@ export default async function RefundPolicyPage() {
                   <div className="p-5 rounded-xl bg-white border border-purple-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div>
                       <p className="font-serif font-bold text-[#4A154B] text-lg">
-                        Kelkar Manas Health Care
+                        Kelkar Manas Health Clinic
                       </p>
                       <p className="text-xs text-gray-600">
                         Thank you for choosing our services.

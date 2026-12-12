@@ -48,7 +48,7 @@ export function SelfAssessmentCTA() {
 
             {/* Paragraph 2 */}
             <p className="text-sm sm:text-base text-white/75 font-medium leading-relaxed max-w-xl mx-auto mb-10">
-              Contact KELKAR MANAS HEALTH CARE to learn about available services and appointment options.
+              Contact KELKAR MANAS HEALTH CLINIC to learn about available services and appointment options.
             </p>
 
             {/* CTA Buttons */}

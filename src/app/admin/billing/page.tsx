@@ -931,7 +931,7 @@ function BillingContent() {
                   <div className="flex items-center gap-2 mb-1">
                     <img src="/logo.png" alt="Kelkar Manas Logo" className="h-9 w-auto object-contain" />
                   </div>
-                  <h3 className="font-serif font-bold text-lg text-foreground">Kelkar Manas Health Care Pvt. Ltd.</h3>
+                  <h3 className="font-serif font-bold text-lg text-foreground">Kelkar Manas Health Clinic Pvt. Ltd.</h3>
                   <p className="text-xs text-muted-foreground">
                     Licensed Clinical Pharmacy & Neuropsychiatric Center
                   </p>
@@ -1072,7 +1072,7 @@ function BillingContent() {
 
               {/* Footer Notice */}
               <div className="pt-4 border-t border-border text-center space-y-1 text-[11px] text-muted-foreground">
-                <p>This is a computer-generated invoice from Kelkar Manas Health Care Pharmacy Dispatch.</p>
+                <p>This is a computer-generated invoice from Kelkar Manas Health Clinic Pharmacy Dispatch.</p>
                 <p>Support: support@kelkarmanasclinic.com | Helplines: +91 94228 61000, +91 82610 67922</p>
               </div>
             </div>

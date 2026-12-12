@@ -557,7 +557,7 @@ export function getFallbackTreatment(slug: string): TreatmentDetailData | null {
     doctor: "Dr. Deepak Kelkar",
     leadDoctorRole: "Senior Specialist & Founder",
     heroHeadline: `Comprehensive Clinical Care for ${title}`,
-    heroSubtext: `Individualized psychiatric assessment, medical therapies, and counseling protocols led by experienced clinicians at KELKAR MANAS HEALTH CARE.`,
+    heroSubtext: `Individualized psychiatric assessment, medical therapies, and counseling protocols led by experienced clinicians at KELKAR MANAS HEALTH CLINIC.`,
     heroImage: "/images/doctor_1.png",
     description: `Professional clinical evaluation and evidence-based treatment plans for ${title}. We offer complete confidentiality and patient-centered healthcare.`,
     causes: [

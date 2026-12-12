@@ -44,7 +44,7 @@ export async function GET(
       : "";
     const doctorRegNumber = doctor.registrationNumber || "";
 
-    const clinicName = clinic.name || "Kelkar Manas Health Care";
+    const clinicName = clinic.name || "Kelkar Manas Health Clinic";
     const clinicAddress = [clinic.address, clinic.city, clinic.state]
       .filter(Boolean)
       .join(", ");

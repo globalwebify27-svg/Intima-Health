@@ -133,7 +133,7 @@ export function generateDoctorTherapistReminderEmail(data: ReminderEmailData): {
           <td style="padding: 8px 0; font-size: 13px; color: #2D242D; line-height: 1.4;">
             ${isVideo 
               ? `Secure Video Consultation Room (<a href="${actionUrl}" style="color: #7A2E7A; font-weight: 700;">Click to Join</a>)` 
-              : (data.clinicAddress ? `<strong>${data.clinicName || "Clinic"}</strong><br>${data.clinicAddress}` : "Kelkar Manas Health Care Clinic")}
+              : (data.clinicAddress ? `<strong>${data.clinicName || "Clinic"}</strong><br>${data.clinicAddress}` : "Kelkar Manas Health Clinic Clinic")}
           </td>
         </tr>
       </table>
@@ -147,7 +147,7 @@ export function generateDoctorTherapistReminderEmail(data: ReminderEmailData): {
     </div>
 
     <p style="font-size: 12px; color: #8F7D8F; text-align: center; margin: 0;">
-      Automated appointment reminder from Kelkar Manas Health Care notification system.
+      Automated appointment reminder from Kelkar Manas Health Clinic notification system.
     </p>
   `;
 
@@ -214,7 +214,7 @@ export function generatePatientReminderEmail(data: ReminderEmailData): { subject
           <td style="padding: 8px 0; font-size: 13px; color: #2D242D; line-height: 1.4;">
             ${isVideo 
               ? `You can join the secure video consultation from your smartphone, tablet, or laptop.` 
-              : (data.clinicAddress ? `<strong>${data.clinicName || "Clinic"}</strong><br>${data.clinicAddress}` : "Kelkar Manas Health Care Clinic")}
+              : (data.clinicAddress ? `<strong>${data.clinicName || "Clinic"}</strong><br>${data.clinicAddress}` : "Kelkar Manas Health Clinic Clinic")}
           </td>
         </tr>
       </table>

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { TREATMENT_SLUGS, SEXUAL_PROBLEM_SLUGS } from "@/constants/defaultTreatments";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://kelkarmanasclinic.com").replace(/\/+$/, "");
+  const baseUrl = "https://kelkarmanasclinic.com";
   const now = new Date();
 
   const staticRoutes: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
@@ -12,8 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/booking", priority: 0.9, changeFrequency: "weekly" },
     { path: "/treatments", priority: 0.9, changeFrequency: "weekly" },
     { path: "/sexual-problems", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/hospitals", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/pharmacy", priority: 0.8, changeFrequency: "weekly" },
     { path: "/therapy", priority: 0.8, changeFrequency: "weekly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },

@@ -189,7 +189,7 @@ export function Footer() {
 
           {/* Copyright Line */}
           <div className="flex flex-col md:flex-row items-center justify-between pt-6 border-t border-white/10 text-xs font-bold text-white/40 uppercase tracking-widest">
-            <p>&copy; {new Date().getFullYear()} KELKAR MANAS HEALTH CARE. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} KELKAR MANAS HEALTH CLINIC. All rights reserved.</p>
             <div className="flex gap-6 mt-4 md:mt-0">
               <span>Compassionate Care</span>
               <span>Professional Guidance</span>

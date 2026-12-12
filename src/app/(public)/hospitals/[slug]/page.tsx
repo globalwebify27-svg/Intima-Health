@@ -46,7 +46,7 @@ export async function generateMetadata({
   if (!centre) return { title: "Hospital Not Found" };
 
   return {
-    title: `${centre.name} | KELKAR MANAS HEALTH CARE`,
+    title: `${centre.name} | KELKAR MANAS HEALTH CLINIC`,
     description: centre.shortDescription,
   };
 }
@@ -419,7 +419,7 @@ export default async function HospitalInfoPage({
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl font-serif font-medium mb-2">Our Healthcare & Rehabilitation Network</h2>
-            <p className="text-muted-foreground text-sm">Explore specialized inpatient de-addiction and psychiatric facilities affiliated with KELKAR MANAS HEALTH CARE.</p>
+            <p className="text-muted-foreground text-sm">Explore specialized inpatient de-addiction and psychiatric facilities affiliated with KELKAR MANAS HEALTH CLINIC.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

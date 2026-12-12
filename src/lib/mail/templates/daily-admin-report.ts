@@ -234,7 +234,7 @@ export function generateDailyAdminReportEmail(data: DailyAdminReportData): { sub
         Open Clinic Admin Dashboard &rarr;
       </a>
       <p style="margin: 10px 0 0 0; font-size: 11px; color: #8F7D8F;">
-        Automated executive digest generated daily by Kelkar Manas Health Care Portal.
+        Automated executive digest generated daily by Kelkar Manas Health Clinic Portal.
       </p>
     </div>
   `;

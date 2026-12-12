@@ -22,13 +22,13 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "HIPAA & Patient Health Information Privacy Policy | Kelkar Manas Health Care",
+  title: "HIPAA & Patient Health Information Privacy Policy | Kelkar Manas Health Clinic",
   description:
-    "Read the official HIPAA & Patient Health Information Privacy Policy of Kelkar Manas Health Care. Learn how we safeguard confidential psychiatric, sexual health, and clinical records.",
+    "Read the official HIPAA & Patient Health Information Privacy Policy of Kelkar Manas Health Clinic. Learn how we safeguard confidential psychiatric, sexual health, and clinical records.",
   keywords: [
     "HIPAA policy",
     "Patient Health Information Privacy",
-    "Kelkar Manas Health Care HIPAA",
+    "Kelkar Manas Health Clinic HIPAA",
     "Mental health privacy Thane",
     "Sexual health records confidentiality",
     "PHI safeguards",
@@ -72,7 +72,7 @@ export default async function HIPAAPage() {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-purple-100 text-xs md:text-sm font-medium mb-5 shadow-sm">
             <Shield className="w-4 h-4 text-emerald-400" />
-            <span>Health Information Safeguards · Kelkar Manas Health Care</span>
+            <span>Health Information Safeguards · Kelkar Manas Health Clinic</span>
           </div>
 
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4">
@@ -167,7 +167,7 @@ export default async function HIPAAPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700">
                   <p>
-                    <strong>Kelkar Manas Health Care</strong> is committed to respecting patient privacy and protecting confidential health information collected in connection with healthcare services, appointments, consultations, and related administrative activities.
+                    <strong>Kelkar Manas Health Clinic</strong> is committed to respecting patient privacy and protecting confidential health information collected in connection with healthcare services, appointments, consultations, and related administrative activities.
                   </p>
                   <p>
                     This policy describes our approach to protecting patient health information, limiting unauthorised access, and maintaining appropriate confidentiality and security safeguards.
@@ -176,7 +176,7 @@ export default async function HIPAAPage() {
                     The Health Insurance Portability and Accountability Act of 1996 (HIPAA) is a United States federal law governing the privacy and security of protected health information (PHI) for covered entities and their business associates. HIPAA applies only where its legal requirements are met.
                   </p>
                   <div className="p-3.5 rounded-xl bg-purple-50/60 border border-purple-100 text-xs md:text-sm text-purple-900 font-medium">
-                    References to HIPAA in this policy do not constitute a representation that Kelkar Manas Health Care is a HIPAA-covered entity or business associate.
+                    References to HIPAA in this policy do not constitute a representation that Kelkar Manas Health Clinic is a HIPAA-covered entity or business associate.
                   </div>
                 </div>
               </div>
@@ -328,7 +328,7 @@ export default async function HIPAAPage() {
                     ))}
                   </div>
                   <p className="text-xs text-gray-500 italic">
-                    Safeguards implemented by Kelkar Manas Health Care will depend on the systems and services actually used by the organisation.
+                    Safeguards implemented by Kelkar Manas Health Clinic will depend on the systems and services actually used by the organisation.
                   </p>
                 </div>
               </div>
@@ -518,7 +518,7 @@ export default async function HIPAAPage() {
                       <span>Organisation</span>
                     </div>
                     <p className="text-base font-semibold text-gray-900">
-                      Kelkar Manas Health Care
+                      Kelkar Manas Health Clinic
                     </p>
                   </div>
 
@@ -568,7 +568,7 @@ export default async function HIPAAPage() {
                       <span>Privacy Contact</span>
                     </div>
                     <p className="text-xs md:text-sm text-gray-800 mb-1">
-                      Designated Privacy &amp; Grievance Officer, Kelkar Manas Health Care
+                      Designated Privacy &amp; Grievance Officer, Kelkar Manas Health Clinic
                     </p>
                     <p className="text-xs text-gray-600 flex flex-wrap items-center gap-3">
                       <span>Email: <a href="mailto:kelkarmanashealthcare@gmail.com" className="text-purple-700 font-semibold hover:underline">kelkarmanashealthcare@gmail.com</a></span>
@@ -609,7 +609,7 @@ export default async function HIPAAPage() {
                   <AlertCircle className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="font-bold text-amber-950 block mb-1">Important Legal Notice:</strong>
-                    This policy is a general template and does not certify that Kelkar Manas Health Care is HIPAA-compliant. HIPAA obligations depend on the organisation&apos;s legal status and activities. The policy should be reviewed by a qualified legal or privacy professional and aligned with the organisation&apos;s actual systems, contracts, and applicable Indian data protection and healthcare requirements before publication.
+                    This policy is a general template and does not certify that Kelkar Manas Health Clinic is HIPAA-compliant. HIPAA obligations depend on the organisation&apos;s legal status and activities. The policy should be reviewed by a qualified legal or privacy professional and aligned with the organisation&apos;s actual systems, contracts, and applicable Indian data protection and healthcare requirements before publication.
                   </div>
                 </div>
               </div>

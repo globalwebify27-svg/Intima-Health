@@ -58,8 +58,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Consider professional help if your fear causes significant distress, leads you to avoid important activities, or interferes with your daily life. A qualified mental health professional can assess your symptoms and discuss suitable treatment options."
     },
     {
-      question: "How can I book an appointment for phobia treatment at Kelkar Manas Health Care Clinic?",
-      answer: "You can contact Kelkar Manas Health Care Clinic through the contact details provided on our website to enquire about consultations and available treatment options. Our team can guide you through the appointment process."
+      question: "How can I book an appointment for phobia treatment at Kelkar Manas Health Clinic Clinic?",
+      answer: "You can contact Kelkar Manas Health Clinic Clinic through the contact details provided on our website to enquire about consultations and available treatment options. Our team can guide you through the appointment process."
     }
   ],
 
@@ -122,8 +122,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Symptoms may recur during stressful periods, but many people learn effective ways to manage them through therapy and appropriate follow-up care."
     },
     {
-      question: "How can I book a consultation for panic attack treatment at Kelkar Manas Health Care Clinic?",
-      answer: "You can contact Kelkar Manas Health Care Clinic using the contact details provided on our website to enquire about mental health consultations and available treatment options. A qualified professional can assess your symptoms and guide you towards appropriate care."
+      question: "How can I book a consultation for panic attack treatment at Kelkar Manas Health Clinic Clinic?",
+      answer: "You can contact Kelkar Manas Health Clinic Clinic using the contact details provided on our website to enquire about mental health consultations and available treatment options. A qualified professional can assess your symptoms and guide you towards appropriate care."
     }
   ],
 
@@ -158,7 +158,7 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Doctors may prescribe certain antidepressants, including selective serotonin reuptake inhibitors (SSRIs), to help manage OCD symptoms. The choice of medication and dosage must be determined by a qualified doctor. Do not start or stop medication without medical guidance."
     },
     {
-      question: "Can OCD be completely cured?",
+      question: "Can OCD be treated effectively?",
       answer: "OCD symptoms can improve significantly with treatment, and some people experience long periods with minimal symptoms. Others may need ongoing management. Outcomes vary, but effective treatment can help improve daily functioning and quality of life."
     },
     {
@@ -190,8 +190,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Consider consulting a mental health professional if unwanted thoughts or repetitive behaviours cause significant distress, take up substantial time, or interfere with work, relationships, or everyday activities."
     },
     {
-      question: "How can I book an appointment for OCD treatment at Kelkar Manas Health Care Clinic?",
-      answer: "You can contact Kelkar Manas Health Care Clinic using the contact details listed on our website to enquire about mental health consultations and available treatment options. A qualified professional can assess your concerns and guide you towards suitable care."
+      question: "How can I book an appointment for OCD treatment at Kelkar Manas Health Clinic Clinic?",
+      answer: "You can contact Kelkar Manas Health Clinic Clinic using the contact details listed on our website to enquire about mental health consultations and available treatment options. A qualified professional can assess your concerns and guide you towards suitable care."
     }
   ],
 
@@ -242,8 +242,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Remain calm, provide reassurance, and treat the person with dignity. Avoid blaming, shaming, or assuming that symptoms are intentional. Encourage appropriate medical evaluation and follow professional guidance."
     },
     {
-      question: "How can I book a consultation at Kelkar Manas Health Care Clinic?",
-      answer: "You can contact Kelkar Manas Health Care Clinic through the contact details provided on our website to enquire about available consultations. A qualified healthcare professional can assess the symptoms and recommend an appropriate care plan."
+      question: "How can I book a consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "You can contact Kelkar Manas Health Clinic Clinic through the contact details provided on our website to enquire about available consultations. A qualified healthcare professional can assess the symptoms and recommend an appropriate care plan."
     }
   ],
 
@@ -310,8 +310,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Listen without judgement, offer practical support, encourage professional help, and stay connected. Avoid blaming the person or suggesting that they should simply overcome their feelings through willpower."
     },
     {
-      question: "How can I book an appointment for Depression treatment at Kelkar Manas Health Care Clinic?",
-      answer: "You can contact Kelkar Manas Health Care Clinic using the contact details listed on our website to enquire about mental health consultations and available treatment options. A qualified professional can assess your symptoms and discuss a suitable care plan."
+      question: "How can I book an appointment for Depression treatment at Kelkar Manas Health Clinic Clinic?",
+      answer: "You can contact Kelkar Manas Health Clinic Clinic using the contact details listed on our website to enquire about mental health consultations and available treatment options. A qualified professional can assess your symptoms and discuss a suitable care plan."
     }
   ],
 
@@ -346,8 +346,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Consider consulting a mental health professional if anxiety is persistent, difficult to control, or interferes with sleep, work, relationships, or daily activities."
     },
     {
-      question: "How can I book an Anxiety consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic using the details provided on our website to enquire about consultations and available treatment options."
+      question: "How can I book an Anxiety consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic using the details provided on our website to enquire about consultations and available treatment options."
     }
   ],
 
@@ -382,8 +382,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Yes. Many people achieve meaningful, sustained recovery with appropriate treatment and ongoing support. Relapse can occur, but it is a reason to reassess treatment rather than give up."
     },
     {
-      question: "How can I seek Alcohol Addiction treatment at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about addiction assessment, available treatment services, and the appropriate next steps for recovery."
+      question: "How can I seek Alcohol Addiction treatment at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about addiction assessment, available treatment services, and the appropriate next steps for recovery."
     }
   ],
 
@@ -418,8 +418,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Sexual health concerns should be discussed in a respectful and private clinical environment. Patient information is handled according to applicable privacy laws and professional requirements."
     },
     {
-      question: "How can I book a sexual health consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic using the details on our website to enquire about available consultations and appropriate treatment options."
+      question: "How can I book a sexual health consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic using the details on our website to enquire about available consultations and appropriate treatment options."
     }
   ],
 
@@ -454,8 +454,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek an assessment when emotional, behavioural, or developmental concerns persist, cause distress, or interfere with education, relationships, or everyday activities."
     },
     {
-      question: "How can I book a child psychiatry consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about available child and adolescent mental health assessment and consultation services."
+      question: "How can I book a child psychiatry consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about available child and adolescent mental health assessment and consultation services."
     }
   ],
 
@@ -491,7 +491,7 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
     },
     {
       question: "How can I arrange a geriatric psychiatry consultation?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about mental health assessment and consultation options for older adults."
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about mental health assessment and consultation options for older adults."
     }
   ],
 
@@ -526,8 +526,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Sessions may involve discussing current difficulties, identifying unhelpful thought patterns, practising coping strategies, setting goals, and planning exercises to practise between sessions."
     },
     {
-      question: "How can I enquire about CBT at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to ask about psychological therapy consultations and the availability of CBT for your concerns."
+      question: "How can I enquire about CBT at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to ask about psychological therapy consultations and the availability of CBT for your concerns."
     }
   ],
 
@@ -562,8 +562,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Certain medicines and nicotine replacement products can help reduce cravings and withdrawal symptoms. A healthcare professional can advise which options are appropriate."
     },
     {
-      question: "How can I seek Nicotine De-Addiction support at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about available tobacco cessation counselling, addiction assessment, and treatment options."
+      question: "How can I seek Nicotine De-Addiction support at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about available tobacco cessation counselling, addiction assessment, and treatment options."
     }
   ],
 
@@ -602,8 +602,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Slow or absent breathing, inability to wake the person, or blue or grey lips may indicate an opioid overdose. Call emergency services immediately and administer naloxone if available, following its instructions."
     },
     {
-      question: "How can I enquire about Brown Sugar De-Addiction at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to ask about addiction assessment, available treatment services, and appropriate next steps for recovery."
+      question: "How can I enquire about Brown Sugar De-Addiction at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to ask about addiction assessment, available treatment services, and appropriate next steps for recovery."
     }
   ],
 
@@ -646,8 +646,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek urgent assistance if the person is at immediate risk of harming themselves or someone else, is severely confused, or cannot meet basic safety needs."
     },
     {
-      question: "How can I book a Schizophrenia consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about psychiatric assessment, treatment options, and ongoing mental health support."
+      question: "How can I book a Schizophrenia consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about psychiatric assessment, treatment options, and ongoing mental health support."
     }
   ],
 
@@ -686,8 +686,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek medical assessment for persistent symptoms. Blood in the stool, unexplained weight loss, fever, anaemia, or symptoms that wake you regularly at night warrant prompt evaluation because they may indicate another condition."
     },
     {
-      question: "How can I seek help for IBS at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about available consultations. Depending on your symptoms, assessment by a primary care doctor or gastroenterologist may also be appropriate."
+      question: "How can I seek help for IBS at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about available consultations. Depending on your symptoms, assessment by a primary care doctor or gastroenterologist may also be appropriate."
     }
   ],
 
@@ -734,8 +734,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek urgent assessment if someone has severe agitation, rapidly escalating risky behaviour, psychotic symptoms, or very little sleep accompanied by increasing energy and impaired judgement."
     },
     {
-      question: "How can I book a consultation for Mania or Bipolar Disorder at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic using the details on our website to enquire about psychiatric assessment, treatment, and ongoing care."
+      question: "How can I book a consultation for Mania or Bipolar Disorder at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic using the details on our website to enquire about psychiatric assessment, treatment, and ongoing care."
     }
   ],
 
@@ -770,8 +770,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek medical advice if erection difficulties occur repeatedly, cause distress, or affect your relationships. A consultation can help identify possible causes and appropriate treatment options."
     },
     {
-      question: "How can I book an Erectile Dysfunction consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic using the details listed on our website to enquire about sexual health consultations and available treatment options."
+      question: "How can I book an Erectile Dysfunction consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic using the details listed on our website to enquire about sexual health consultations and available treatment options."
     }
   ],
   "premature-ejaculation": [
@@ -808,8 +808,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Consider a consultation if the problem happens repeatedly, causes distress, or affects your sexual relationship."
     },
     {
-      question: "How can I book a consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about sexual health consultations and appropriate treatment options for premature ejaculation."
+      question: "How can I book a consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about sexual health consultations and appropriate treatment options for premature ejaculation."
     }
   ],
   "sexual-performance-anxiety": [
@@ -846,8 +846,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Consider professional support when anxiety repeatedly interferes with intimacy, sexual satisfaction, confidence, or relationships."
     },
     {
-      question: "How can I book a consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic through our website to enquire about sexual health counselling and consultation options."
+      question: "How can I book a consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic through our website to enquire about sexual health counselling and consultation options."
     }
   ],
   "sexually-transmitted-infections": [
@@ -888,8 +888,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Sexual health consultations should be conducted respectfully and with appropriate protection of patient privacy, subject to applicable legal and professional requirements."
     },
     {
-      question: "How can I enquire about STI testing or treatment at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to ask about available sexual health assessments, testing arrangements, and appropriate referral options."
+      question: "How can I enquire about STI testing or treatment at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to ask about available sexual health assessments, testing arrangements, and appropriate referral options."
     }
   ],
   "precum": [
@@ -926,8 +926,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek medical advice if the fluid has an unusual colour or smell, occurs without arousal and persists, or is accompanied by pain, itching, sores, or urinary symptoms."
     },
     {
-      question: "How can I enquire about sexual health concerns at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about sexual health consultations and assessment of any symptoms that concern you."
+      question: "How can I enquire about sexual health concerns at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about sexual health consultations and assessment of any symptoms that concern you."
     }
   ],
   "nocturnal-emissions": [
@@ -960,8 +960,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Seek medical advice if episodes are accompanied by pain, blood in the semen, urinary symptoms, or significant distress, or if you have other concerns about your sexual health."
     },
     {
-      question: "How can I book a consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about sexual health consultations and professional guidance."
+      question: "How can I book a consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about sexual health consultations and professional guidance."
     }
   ],
   "masturbation-habit": [
@@ -998,8 +998,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Consider counselling if you experience persistent guilt or distress, repeated unsuccessful attempts to change the behaviour, physical injury, or significant interference with daily life."
     },
     {
-      question: "How can I enquire about counselling at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to enquire about confidential sexual health consultations and counselling options."
+      question: "How can I enquire about counselling at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to enquire about confidential sexual health consultations and counselling options."
     }
   ],
   "infertility": [
@@ -1020,8 +1020,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Sexual health concerns should be discussed in a respectful and private clinical environment. Patient information is handled according to applicable privacy laws and professional requirements."
     },
     {
-      question: "How can I book a sexual health consultation at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic using the details on our website to enquire about available consultations and appropriate treatment options."
+      question: "How can I book a sexual health consultation at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic using the details on our website to enquire about available consultations and appropriate treatment options."
     }
   ],
   "homosexuality-counseling": [
@@ -1058,8 +1058,8 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "No. Being homosexual does not mean you need mental health treatment. Counselling is an option if you want support with stress, relationships, identity exploration, or other personal concerns."
     },
     {
-      question: "How can I enquire about supportive counselling at Kelkar Manas Health Care Clinic?",
-      answer: "Contact Kelkar Manas Health Care Clinic to ask about available counselling services and whether a suitable, non-judgmental service is available for your concerns."
+      question: "How can I enquire about supportive counselling at Kelkar Manas Health Clinic Clinic?",
+      answer: "Contact Kelkar Manas Health Clinic Clinic to ask about available counselling services and whether a suitable, non-judgmental service is available for your concerns."
     }
   ],
 
@@ -1090,7 +1090,7 @@ export const TOPIC_FAQS: Record<string, TopicFaqItem[]> = {
       answer: "Yes. All discussions are handled with the highest standards of medical and psychological confidentiality, providing a safe and judgment-free space."
     },
     {
-      question: "How can we book an appointment for Couple Therapy at KELKAR MANAS HEALTH CARE?",
+      question: "How can we book an appointment for Couple Therapy at KELKAR MANAS HEALTH CLINIC?",
       answer: "You can reach out through the appointment booking options or contact details on our website to schedule a confidential consultation with our counselling team."
     }
   ]

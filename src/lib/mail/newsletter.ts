@@ -221,7 +221,7 @@ export function buildNewsletterEmailHtml({
     <!-- Footer with Unsubscribe -->
     <div style="background-color: #ffffff; padding: 22px 32px; text-align: center; font-size: 11px; color: #8F7D8F; line-height: 1.6;">
       <p style="margin: 0 0 8px 0;">
-        <strong>Kelkar Manas Health Care Clinic</strong><br>
+        <strong>Kelkar Manas Health Clinic Clinic</strong><br>
         Civil Lines, Near District Hospital, Akola, Maharashtra 444001<br>
         Enquiries: <a href="mailto:${safeReplyTo}" style="color: #7A2E7A; text-decoration: none; font-weight: 600;">${safeReplyTo}</a>
       </p>

@@ -142,7 +142,7 @@ export async function sendAppointmentCustomerEmail(appointmentId: string): Promi
       patientName: patient.name || "Patient",
       doctorName: doctor?.name || "Consulting Doctor",
       doctorSpecialization: doctor?.specialization,
-      clinicName: clinic?.name || "Kelkar Manas Health Care",
+      clinicName: clinic?.name || "Kelkar Manas Health Clinic",
       clinicAddress: clinic ? `${clinic.address}, ${clinic.city}` : undefined,
       date: apt.date,
       time: apt.time,
@@ -615,7 +615,7 @@ export async function sendMedicineOrderRequestNotifications(orderId: string): Pr
     const patientPhone = order.shippingDetails?.phone || patient?.phone || "Not Provided";
     const patientEmail = isValidCustomerNotificationEmail(patient?.email) ? patient?.email : undefined;
 
-    const clinicName = clinic?.name || "Kelkar Manas Health Care";
+    const clinicName = clinic?.name || "Kelkar Manas Health Clinic";
     const clinicEmail = clinic?.email;
     const clinicAddress = clinic?.address ? `${clinic.address}, ${clinic.city || ""}` : undefined;
     const doctorName = doctor?.name;

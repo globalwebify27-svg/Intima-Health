@@ -242,7 +242,7 @@ export default function TreatmentsPage() {
           <motion.div initial="hidden" animate="visible" variants={fadeIn}>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6 border border-primary/20">
               <Stethoscope className="w-4 h-4" />
-              KELKAR MANAS HEALTH CARE
+              KELKAR MANAS HEALTH CLINIC
             </div>
 
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium leading-[1.15] mb-6">
@@ -429,7 +429,7 @@ export default function TreatmentsPage() {
         <div className="container mx-auto px-4 text-center max-w-2xl">
           <h2 className="text-3xl md:text-4xl font-serif mb-4">Need Confidential Guidance?</h2>
           <p className="text-muted-foreground mb-8 text-base">
-            Consultations are handled with complete medical confidentiality. Contact KELKAR MANAS HEALTH CARE to discuss your concerns with an experienced clinician.
+            Consultations are handled with complete medical confidentiality. Contact KELKAR MANAS HEALTH CLINIC to discuss your concerns with an experienced clinician.
           </p>
           <button
             type="button"

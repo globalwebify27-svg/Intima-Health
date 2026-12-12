@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 
 const faqs = [
   {
-    question: "What services are available at KELKAR MANAS HEALTH CARE?",
+    question: "What services are available at KELKAR MANAS HEALTH CLINIC?",
     answer:
       "The hospital's website can provide an overview of its services. Please contact the hospital to confirm the currently available consultations and treatment options.",
   },

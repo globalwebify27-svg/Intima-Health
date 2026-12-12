@@ -89,7 +89,7 @@ export default function SettingsPage() {
   const [smtpPass, setSmtpPass] = useState("");
   const [showSmtpPass, setShowSmtpPass] = useState(false);
   const [hasSmtpPass, setHasSmtpPass] = useState(false);
-  const [smtpFromName, setSmtpFromName] = useState("Kelkar Manas Health Care");
+  const [smtpFromName, setSmtpFromName] = useState("Kelkar Manas Health Clinic");
   const [smtpFromEmail, setSmtpFromEmail] = useState("support@kelkarmanasclinic.com");
   const [isSmtpConfigured, setIsSmtpConfigured] = useState(false);
   const [savingSmtp, setSavingSmtp] = useState(false);

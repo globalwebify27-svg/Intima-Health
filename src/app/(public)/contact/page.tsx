@@ -8,7 +8,7 @@ export const revalidate = 120; // Revalidate every 2 minutes
 export const metadata: Metadata = {
   title: "Contact Us | KELKAR MANAS HEALTH CLINIC",
   description:
-    "Get in touch with Kelkar Manas Health Care Clinic. Contact numbers, location details, appointment queries, and hospital addresses.",
+    "Get in touch with Kelkar Manas Health Clinic Clinic. Contact numbers, location details, appointment queries, and hospital addresses.",
 };
 
 export default async function ContactPage() {

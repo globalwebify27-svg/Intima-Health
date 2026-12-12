@@ -12,11 +12,11 @@ import { SelfAssessmentCTA } from "@/components/sections/SelfAssessmentCTA";
 import { HomeFaqSection } from "@/components/sections/HomeFaqSection";
 
 export const metadata: Metadata = {
-  title: "KELKAR MANAS HEALTH CARE | Mental Health & Psychiatric Care",
+  title: "KELKAR MANAS HEALTH CLINIC | Mental Health & Psychiatric Care",
   description:
     "Confidential sexual health consultation and psychiatric care in Baner and Bhosari, Pune. Book an appointment with a qualified specialist.",
   keywords: [
-    "KELKAR MANAS HEALTH CARE",
+    "KELKAR MANAS HEALTH CLINIC",
     "mental health care",
     "psychiatric consultation",
     "depression treatment",
@@ -30,19 +30,19 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "KELKAR MANAS HEALTH CARE | Mental Health & Psychiatric Care",
+    title: "KELKAR MANAS HEALTH CLINIC | Mental Health & Psychiatric Care",
     description:
-      "Learn about mental health, psychiatric consultation, counselling, addiction treatment and selected sexual health services at KELKAR MANAS HEALTH CARE. Contact us for appointment information.",
+      "Learn about mental health, psychiatric consultation, counselling, addiction treatment and selected sexual health services at KELKAR MANAS HEALTH CLINIC. Contact us for appointment information.",
     url: "/",
-    siteName: "KELKAR MANAS HEALTH CARE",
+    siteName: "KELKAR MANAS HEALTH CLINIC",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "KELKAR MANAS HEALTH CARE | Mental Health & Psychiatric Care",
+    title: "KELKAR MANAS HEALTH CLINIC | Mental Health & Psychiatric Care",
     description:
-      "Learn about mental health, psychiatric consultation, counselling, addiction treatment and selected sexual health services at KELKAR MANAS HEALTH CARE. Contact us for appointment information.",
+      "Learn about mental health, psychiatric consultation, counselling, addiction treatment and selected sexual health services at KELKAR MANAS HEALTH CLINIC. Contact us for appointment information.",
   },
 };
 

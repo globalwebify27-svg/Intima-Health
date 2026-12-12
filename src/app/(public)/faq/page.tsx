@@ -17,15 +17,15 @@ const DEFAULT_GENERAL_FAQS: { category: string; questions: { q: string; a: strin
     questions: [
       {
         q: "What are the hospital and clinic timings?",
-        a: "Hospital and outpatient consultation timings may vary depending on the doctor, department, and type of appointment. Please contact Kelkar Manas Health Care Clinic to confirm the latest timings before visiting."
+        a: "Hospital and outpatient consultation timings may vary depending on the doctor, department, and type of appointment. Please contact Kelkar Manas Health Clinic Clinic to confirm the latest timings before visiting."
       },
       {
-        q: "What services are available at Kelkar Manas Health Care Clinic?",
-        a: "Kelkar Manas Health Care Clinic provides mental health and psychiatric care. Depending on service availability, patients may enquire about consultations for anxiety, depression, panic attacks, phobias, OCD, schizophrenia, bipolar disorder, addiction-related concerns, and sexual health problems. Please contact the hospital to confirm the availability of a specific treatment or specialist."
+        q: "What services are available at Kelkar Manas Health Clinic Clinic?",
+        a: "Kelkar Manas Health Clinic Clinic provides mental health and psychiatric care. Depending on service availability, patients may enquire about consultations for anxiety, depression, panic attacks, phobias, OCD, schizophrenia, bipolar disorder, addiction-related concerns, and sexual health problems. Please contact the hospital to confirm the availability of a specific treatment or specialist."
       },
       {
         q: "How can I book an appointment?",
-        a: "You can contact Kelkar Manas Health Care Clinic using the phone number or appointment details listed on our website. Our team can guide you through the booking process and help you confirm an available consultation slot."
+        a: "You can contact Kelkar Manas Health Clinic Clinic using the phone number or appointment details listed on our website. Our team can guide you through the booking process and help you confirm an available consultation slot."
       },
       {
         q: "Do I need an appointment before visiting the Clinic?",

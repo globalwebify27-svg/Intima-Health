@@ -22,12 +22,12 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Kelkar Manas Health Care",
+  title: "Privacy Policy | Kelkar Manas Health Clinic",
   description:
-    "Read the official Privacy Policy of Kelkar Manas Health Care. Learn how we collect, use, store, disclose, and protect your personal, psychiatric, and sexual health information.",
+    "Read the official Privacy Policy of Kelkar Manas Health Clinic. Learn how we collect, use, store, disclose, and protect your personal, psychiatric, and sexual health information.",
   keywords: [
     "Privacy Policy",
-    "Kelkar Manas Health Care",
+    "Kelkar Manas Health Clinic",
     "Patient confidentiality",
     "Mental health privacy",
     "Sexual health privacy",
@@ -75,7 +75,7 @@ export default async function PrivacyPolicyPage() {
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-purple-100 text-xs md:text-sm font-medium mb-5 shadow-sm">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Official Policy Document · Kelkar Manas Health Care</span>
+            <span>Official Policy Document · Kelkar Manas Health Clinic</span>
           </div>
 
           <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-4">
@@ -170,7 +170,7 @@ export default async function PrivacyPolicyPage() {
                 </div>
                 <div className="space-y-3.5 text-gray-700">
                   <p>
-                    Welcome to <strong>Kelkar Manas Health Care</strong> (“we,” “our,” or “us”). We respect your privacy and are committed to protecting the personal and health-related information you share with us through our website, appointment forms, communication channels, and healthcare services.
+                    Welcome to <strong>Kelkar Manas Health Clinic</strong> (“we,” “our,” or “us”). We respect your privacy and are committed to protecting the personal and health-related information you share with us through our website, appointment forms, communication channels, and healthcare services.
                   </p>
                   <p>
                     This Privacy Policy explains how we collect, use, store, disclose, and protect your information when you visit our website, contact us, request an appointment, or use our services.
@@ -650,7 +650,7 @@ export default async function PrivacyPolicyPage() {
                       <span>Organisation</span>
                     </div>
                     <p className="text-base font-semibold text-gray-900">
-                      Kelkar Manas Health Care
+                      Kelkar Manas Health Clinic
                     </p>
                   </div>
 
@@ -700,7 +700,7 @@ export default async function PrivacyPolicyPage() {
                       <span>Privacy Grievance Contact</span>
                     </div>
                     <p className="text-xs md:text-sm text-gray-800 mb-1">
-                      Designated Grievance Officer, Kelkar Manas Health Care
+                      Designated Grievance Officer, Kelkar Manas Health Clinic
                     </p>
                     <p className="text-xs text-gray-600 flex flex-wrap items-center gap-3">
                       <span>Email: <a href="mailto:kelkarmanashealthcare@gmail.com" className="text-purple-700 font-semibold hover:underline">kelkarmanashealthcare@gmail.com</a></span>
@@ -721,7 +721,7 @@ export default async function PrivacyPolicyPage() {
                   <AlertCircle className="w-5 h-5 text-amber-700 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="font-bold text-amber-950 block mb-1">Important Notice:</strong>
-                    This Privacy Policy is a general draft for website use and does not constitute legal advice. It should be reviewed against the actual data collected by Kelkar Manas Health Care, the website&apos;s technical configuration, the clinic&apos;s recordkeeping practices, and applicable Indian data protection and healthcare requirements before publication.
+                    This Privacy Policy is a general draft for website use and does not constitute legal advice. It should be reviewed against the actual data collected by Kelkar Manas Health Clinic, the website&apos;s technical configuration, the clinic&apos;s recordkeeping practices, and applicable Indian data protection and healthcare requirements before publication.
                   </div>
                 </div>
               </div>

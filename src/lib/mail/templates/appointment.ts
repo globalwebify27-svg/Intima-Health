@@ -104,7 +104,7 @@ export function generateAppointmentCustomerEmail(data: AppointmentEmailData): { 
   return {
     subject: `Appointment Confirmed: Dr. ${data.doctorName} on ${data.date} at ${data.time}`,
     html: wrapEmailLayout({
-      title: "Appointment Confirmation - Kelkar Manas Health Care",
+      title: "Appointment Confirmation - Kelkar Manas Health Clinic",
       previewText: `Your appointment with Dr. ${data.doctorName} is confirmed for ${data.date} at ${data.time}.`,
       bodyHtml,
     }),

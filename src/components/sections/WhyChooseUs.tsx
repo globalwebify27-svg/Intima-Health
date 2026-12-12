@@ -95,7 +95,7 @@ export function WhyChooseUs() {
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
                 Why Choose <br />
-                <span className="text-primary">KELKAR MANAS HEALTH CARE?</span>
+                <span className="text-primary">KELKAR MANAS HEALTH CLINIC?</span>
               </h2>
             </motion.div>
             

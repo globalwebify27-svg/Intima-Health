@@ -216,7 +216,7 @@ export class AppointmentNotificationService {
 
       // Clinic details
       const clinic = apt.clinicId as any;
-      const clinicName = clinic?.name || "Kelkar Manas Health Care";
+      const clinicName = clinic?.name || "Kelkar Manas Health Clinic";
       const clinicAddress = clinic ? `${clinic.address}, ${clinic.city}` : "Civil Lines, Akola / Thane West, Maharashtra";
 
       // Video link resolution

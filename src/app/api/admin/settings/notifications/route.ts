@@ -47,7 +47,7 @@ export async function GET() {
         smtpPort: config.port || 465,
         smtpSecure: config.secure,
         smtpUser: config.user || "",
-        smtpFromName: config.fromName || "Kelkar Manas Health Care",
+        smtpFromName: config.fromName || "Kelkar Manas Health Clinic",
         smtpFromEmail: config.fromEmail || "support@kelkarmanasclinic.com",
         hasSmtpPass: Boolean(config.pass),
         isSmtpConfigured,
@@ -255,7 +255,7 @@ export async function POST(req: Request) {
         lastName: "Inquirer",
         email: "test.visitor@example.com",
         subject: "Website Contact Form - Owner Verification Test",
-        message: "This is a test notification dispatched from the Kelkar Manas Health Care Admin Panel to verify that the owner notification recipient is receiving contact form inquiries.",
+        message: "This is a test notification dispatched from the Kelkar Manas Health Clinic Admin Panel to verify that the owner notification recipient is receiving contact form inquiries.",
         createdAt: new Date(),
       }, recipient);
 
@@ -287,7 +287,7 @@ export async function POST(req: Request) {
       const emailData = generateMedicineOrderRequestEmail({
         orderNumber: "KMH-REQ-TEST-9042",
         recipientType: body.recipientType === "PHARMACY" ? "PHARMACY" : "ADMIN",
-        clinicName: "Kelkar Manas Health Care (Akola)",
+        clinicName: "Kelkar Manas Health Clinic (Akola)",
         clinicAddress: "Civil Lines, Near District Hospital, Akola, Maharashtra 444001",
         doctorName: "Dr. Vishwas Binawade",
         patientName: "Shriom Patil (Test Patient)",
@@ -361,7 +361,7 @@ export async function POST(req: Request) {
           patientName: "Ahmed Sana (Test)",
           doctorName: "Dr. Suyog Kelkar",
           doctorSpecialization: "Chief Consultant Psychiatrist & Sexologist",
-          clinicName: "Kelkar Manas Health Care",
+          clinicName: "Kelkar Manas Health Clinic",
           clinicAddress: "Civil Lines, Akola",
           date: "Wednesday, 4 November 2026",
           time: "11:30 AM",
@@ -482,7 +482,7 @@ export async function POST(req: Request) {
         const medReq = generateMedicineOrderRequestEmail({
           orderNumber: "KMH-REQ-TEST-9042",
           recipientType: "PHARMACY",
-          clinicName: "Kelkar Manas Health Care (Akola)",
+          clinicName: "Kelkar Manas Health Clinic (Akola)",
           clinicAddress: "Civil Lines, Near District Hospital, Akola, Maharashtra 444001",
           doctorName: "Dr. Vishwas Binawade",
           patientName: "Shriom Patil (Test Patient)",

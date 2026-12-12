@@ -66,7 +66,7 @@ export function WelcomeSection() {
             <div className="bg-white rounded-2xl p-6 sm:p-7 border border-primary/15 shadow-sm relative overflow-hidden">
               <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-primary" />
               <p className="text-base sm:text-lg text-foreground/90 font-medium leading-relaxed pl-2">
-                <strong className="text-foreground font-bold">KELKAR MANAS HEALTH CARE</strong>{" "}
+                <strong className="text-foreground font-bold">KELKAR MANAS HEALTH CLINIC</strong>{" "}
                 aims to offer a supportive environment where patients and their families can seek help without fear of judgment. We focus on understanding each patient&apos;s concerns and guiding them towards suitable care.
               </p>
             </div>

@@ -61,7 +61,7 @@ export async function POST(req: Request, { params }: RouteParams) {
     const patientEmail = patient.email && !patient.email.includes("@noemail-intima.com") ? patient.email : "";
     const therapyName = session.name || "Recommended Therapy";
     const doctorName = (doctor?.name || "Specialist").replace(/^Dr\.?\s+/i, "");
-    const clinicName = clinic?.name || "Kelkar Manas Health Care";
+    const clinicName = clinic?.name || "Kelkar Manas Health Clinic";
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://intima.health";
 
     let waSuccess = false;

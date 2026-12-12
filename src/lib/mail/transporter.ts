@@ -40,7 +40,7 @@ export function getMailConfig(): MailConfig {
     secure: process.env.SMTP_SECURE !== "false", // default to SSL on 465
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
-    fromName: process.env.SMTP_FROM_NAME || "Kelkar Manas Health Care",
+    fromName: process.env.SMTP_FROM_NAME || "Kelkar Manas Health Clinic",
     fromEmail: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || "support@kelkarmanasclinic.com",
     adminEmail: process.env.ADMIN_NOTIFICATION_EMAIL || "temptest9093@gmail.com",
   };

@@ -68,7 +68,7 @@ export function wrapEmailLayout({ title, previewText, bodyHtml }: EmailLayoutOpt
     <!-- Top Hospital Header with Official Logo -->
     <div style="background-color: #ffffff; padding: 24px 32px 18px 32px; text-align: center; border-bottom: 2px solid #F4ECF4;">
       <a href="https://kelkarmanasclinic.com" target="_blank" style="text-decoration: none; display: inline-block;">
-        <img src="cid:clinic-logo@kelkarmanas" alt="Kelkar Manas Health Care" height="52" style="height: 52px; max-height: 52px; width: auto; max-width: 220px; display: block; margin: 0 auto; border: 0;" />
+        <img src="cid:clinic-logo@kelkarmanas" alt="Kelkar Manas Health Clinic" height="52" style="height: 52px; max-height: 52px; width: auto; max-width: 220px; display: block; margin: 0 auto; border: 0;" />
       </a>
       <p style="margin: 8px 0 0 0; font-size: 11px; color: #7A2E7A; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700;">
         Clinical Excellence &bull; Holistic Wellness &bull; Akola &amp; Thane
@@ -84,14 +84,14 @@ export function wrapEmailLayout({ title, previewText, bodyHtml }: EmailLayoutOpt
     <div style="background-color: #FAF7F9; padding: 18px 32px; border-top: 1px solid #ECE4EB; border-bottom: 1px solid #ECE4EB; text-align: center;">
       <p style="margin: 0; font-size: 12px; color: #6E5C6E; line-height: 1.6;">
         ${emailIcons.shieldCheck("#16A34A", 16)} <strong>Confidential &amp; Registered Clinical Practice</strong><br>
-        Kelkar Manas Health Care &bull; ISO Certified Clinical Protocol &bull; Akola &amp; Thane Centres
+        Kelkar Manas Health Clinic &bull; ISO Certified Clinical Protocol &bull; Akola &amp; Thane Centres
       </p>
     </div>
 
     <!-- Footer -->
     <div style="background-color: #ffffff; padding: 24px 32px; text-align: center; font-size: 11px; color: #8F7D8F; line-height: 1.6;">
       <p style="margin: 0 0 8px 0;">
-        <strong>Kelkar Manas Health Care Clinic</strong><br>
+        <strong>Kelkar Manas Health Clinic Clinic</strong><br>
         Civil Lines, Near District Hospital, Akola, Maharashtra 444001<br>
         Behind Fatema Church, Ghodbandar Road, Majiwada, Thane
       </p>
@@ -100,7 +100,7 @@ export function wrapEmailLayout({ title, previewText, bodyHtml }: EmailLayoutOpt
         ${emailIcons.mail("#7A2E7A", 12)} Email: <a href="mailto:support@kelkarmanasclinic.com" style="color: #7A2E7A; text-decoration: none; font-weight: 600;">support@kelkarmanasclinic.com</a>
       </p>
       <p style="margin: 0; color: #B3A4B3; font-size: 10px;">
-        &copy; ${currentYear} Kelkar Manas Health Care. All rights reserved. This email is intended solely for the recipient named above.
+        &copy; ${currentYear} Kelkar Manas Health Clinic. All rights reserved. This email is intended solely for the recipient named above.
       </p>
     </div>
   </div>

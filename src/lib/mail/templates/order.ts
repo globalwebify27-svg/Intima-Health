@@ -51,7 +51,7 @@ export function generateOrderCustomerEmail(data: OrderEmailData): { subject: str
         Dear ${data.patientName},
       </h2>
       <p style="font-size: 14px; color: #6E5C6E; margin: 0; line-height: 1.5;">
-        Thank you for ordering your prescribed medicines with Kelkar Manas Health Care. Your order is registered and has been forwarded to our licensed dispensary partner for express dispatch.
+        Thank you for ordering your prescribed medicines with Kelkar Manas Health Clinic. Your order is registered and has been forwarded to our licensed dispensary partner for express dispatch.
       </p>
     </div>
 

@@ -20,7 +20,7 @@ export function generatePatientWelcomeEmail(data: WelcomeEmailData): { subject: 
         Namaste ${data.patientName},
       </h2>
       <p style="font-size: 14px; color: #6E5C6E; margin: 0; line-height: 1.6;">
-        Welcome to your personal healthcare portal at Kelkar Manas Health Care. Your account is active, confidential, and ready to use.
+        Welcome to your personal healthcare portal at Kelkar Manas Health Clinic. Your account is active, confidential, and ready to use.
       </p>
     </div>
 
@@ -72,10 +72,10 @@ export function generatePatientWelcomeEmail(data: WelcomeEmailData): { subject: 
   `;
 
   return {
-    subject: `Welcome to Kelkar Manas Health Care, ${data.patientName}`,
+    subject: `Welcome to Kelkar Manas Health Clinic, ${data.patientName}`,
     html: wrapEmailLayout({
-      title: "Welcome to Kelkar Manas Health Care",
-      previewText: `Welcome to Kelkar Manas Health Care. Your patient portal account is ready.`,
+      title: "Welcome to Kelkar Manas Health Clinic",
+      previewText: `Welcome to Kelkar Manas Health Clinic. Your patient portal account is ready.`,
       bodyHtml,
     }),
   };
