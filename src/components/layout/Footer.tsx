@@ -161,7 +161,7 @@ export function Footer() {
                 <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
                 <li><Link href="/doctors" className="hover:text-white transition-colors">Specialist Doctors</Link></li>
                 <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
-                <li><Link href="/blogs" className="hover:text-white transition-colors">Blogs</Link></li>
+                <li><Link href="/blog" className="hover:text-white transition-colors">Blogs</Link></li>
                 <li><Link href="/faq" className="hover:text-white transition-colors">FAQ</Link></li>
               </ul>
             </div>
