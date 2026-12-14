@@ -81,24 +81,17 @@ export function GoogleReviewsSection() {
     setCurrentIndex(0);
   }, [selectedLocation]);
 
-  // Inject GRWidget Script dynamically if widget key configured
-  const cleanBanerKey = extractWidgetKey(banerWidgetKey);
-  const cleanBhosariKey = extractWidgetKey(bhosariWidgetKey);
-  const activeWidgetKey = selectedLocation === "bhosari"
-    ? (cleanBhosariKey || cleanBanerKey)
-    : (cleanBanerKey || cleanBhosariKey);
-
+  // Load Featurable widget script
   useEffect(() => {
-    if (activeWidgetKey) {
-      const existingScript = document.querySelector('script[src*="grwidget.js"]');
-      if (!existingScript) {
-        const script = document.createElement("script");
-        script.src = "https://grwidget.com/v1/grwidget.js";
-        script.async = true;
-        document.body.appendChild(script);
-      }
+    const existingScript = document.querySelector('script[src*="cdn.featurable.com/widget/v2/embed.js"]');
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://cdn.featurable.com/widget/v2/embed.js";
+      script.defer = true;
+      script.charset = "UTF-8";
+      document.body.appendChild(script);
     }
-  }, [activeWidgetKey]);
+  }, []);
 
   // Autoplay carousel if authentic reviews exist
   useEffect(() => {
@@ -204,45 +197,21 @@ export function GoogleReviewsSection() {
           </div>
         </div>
 
-        {/* Dynamic Content: Priority 1: GR Widget Embed, Priority 2: Live Places API Reviews, Priority 3: Google Maps Showcase */}
-        {activeWidgetKey ? (
-          <div className="mt-8 space-y-6">
-            {/* Location Switcher if both widgets configured */}
-            {cleanBanerKey && cleanBhosariKey && (
-              <div className="flex justify-center items-center gap-2">
-                <Button
-                  size="sm"
-                  variant={selectedLocation !== "bhosari" ? "default" : "outline"}
-                  onClick={() => setSelectedLocation("baner")}
-                  className="rounded-full text-xs font-semibold px-4 h-9 gap-1.5"
-                >
-                  <MapPin className="w-3.5 h-3.5" /> Baner Clinic
-                </Button>
-                <Button
-                  size="sm"
-                  variant={selectedLocation === "bhosari" ? "default" : "outline"}
-                  onClick={() => setSelectedLocation("bhosari")}
-                  className="rounded-full text-xs font-semibold px-4 h-9 gap-1.5"
-                >
-                  <MapPin className="w-3.5 h-3.5" /> Bhosari Clinic
-                </Button>
-              </div>
-            )}
+        {/* Featurable Google Reviews Widget */}
+        <div className="mt-8 max-w-5xl mx-auto min-h-[280px]">
+          <div
+            id="featurable-99be625f-82a5-41bf-aa36-512411ebb864"
+            data-featurable-async
+            data-location-code="undefined"
+          />
+          <Script
+            src="https://cdn.featurable.com/widget/v2/embed.js"
+            strategy="afterInteractive"
+            charSet="UTF-8"
+          />
+        </div>
 
-            {/* Third-Party GR Widget Container */}
-            <div className="max-w-5xl mx-auto min-h-[280px]">
-              <div
-                key={activeWidgetKey}
-                className="grwidget-embed"
-                data-grwidget-key={activeWidgetKey}
-              />
-              <Script 
-                src="https://grwidget.com/v1/grwidget.js" 
-                strategy="afterInteractive" 
-              />
-            </div>
-          </div>
-        ) : reviews.length > 0 ? (
+        {false && (reviews.length > 0 ? (
           <div>
             {/* Location Tabs */}
             <div className="mt-8 flex justify-center items-center gap-2">
@@ -476,7 +445,7 @@ export function GoogleReviewsSection() {
               </a>
             </div>
           </div>
-        )}
+        ))}
 
       </div>
     </section>
