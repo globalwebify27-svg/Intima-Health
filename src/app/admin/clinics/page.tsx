@@ -253,7 +253,7 @@ export default function ClinicsAdminPage() {
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setActiveMenuId(null)} />
                 <div className={`absolute right-full mr-1.5 w-40 bg-card border border-border shadow-2xl rounded-2xl py-1.5 z-40 flex flex-col ${
-                  isNearBottom && row.index > 1 ? "bottom-0" : "top-0"
+                  isNearBottom && row.index > 0 ? "bottom-0" : "top-0"
                 }`}>
                   <button 
                     onClick={() => {

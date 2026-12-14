@@ -77,6 +77,42 @@ export async function logAuditEvent({
   }
 }
 
+const IGNORED_DIFF_KEYS = new Set([
+  "_id",
+  "__v",
+  "password",
+  "passwordHash",
+  "createdAt",
+  "updatedAt",
+]);
+
+export function computeAuditDiff(
+  prevDoc: Record<string, any> | null | undefined,
+  nextData: Record<string, any> | null | undefined
+): { previousValue: Record<string, any> | null; updatedValue: Record<string, any> | null } {
+  if (!nextData || typeof nextData !== "object") {
+    return { previousValue: null, updatedValue: null };
+  }
+  const previousValue: Record<string, any> = {};
+  const updatedValue: Record<string, any> = {};
+
+  for (const key of Object.keys(nextData)) {
+    if (IGNORED_DIFF_KEYS.has(key)) continue;
+    const nextVal = nextData[key];
+    if (nextVal === undefined) continue;
+    const prevVal = prevDoc ? prevDoc[key] : undefined;
+    if (JSON.stringify(prevVal) !== JSON.stringify(nextVal)) {
+      previousValue[key] = prevVal ?? null;
+      updatedValue[key] = nextVal;
+    }
+  }
+
+  return {
+    previousValue: Object.keys(previousValue).length > 0 ? previousValue : null,
+    updatedValue: Object.keys(updatedValue).length > 0 ? updatedValue : null,
+  };
+}
+
 export async function recordAuditFromSession(options: Omit<LogAuditOptions, "userId" | "userName" | "userRole">) {
   try {
     const cookieStore = await cookies();

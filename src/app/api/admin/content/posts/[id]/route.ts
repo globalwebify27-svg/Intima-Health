@@ -3,7 +3,7 @@ import { connectDB } from "@/db/connect";
 import { PostModel } from "@/modules/cms/schema";
 import { UserModel } from "@/modules/auth/schema";
 import { verifyJwt } from "@/lib/jwt";
-import { logAuditEvent } from "@/lib/audit";
+import { logAuditEvent, computeAuditDiff } from "@/lib/audit";
 import { cookies } from "next/headers";
 
 async function getAdminPayload() {
@@ -28,14 +28,15 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     if (!updated) return NextResponse.json({ success: false, message: "Post not found" }, { status: 404 });
 
     const actor = await UserModel.findById(payload.userId).select("name role").lean() as any;
+    const diff = computeAuditDiff(prev, body);
     await logAuditEvent({
       userId: payload.userId,
       userName: actor?.name || payload.name || "Admin",
       userRole: actor?.role || payload.role,
       action: "BLOG_UPDATED",
       section: `Blog (${updated.title || id})`,
-      previousValue: prev ? { title: prev.title, status: prev.status } : null,
-      updatedValue: { title: updated.title, status: updated.status },
+      previousValue: diff.previousValue,
+      updatedValue: diff.updatedValue,
     });
 
     return NextResponse.json({ success: true, data: updated });

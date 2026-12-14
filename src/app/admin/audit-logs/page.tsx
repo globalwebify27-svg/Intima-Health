@@ -224,17 +224,36 @@ export default function AuditLogsPage() {
                     <td className="py-3 px-4 text-slate-700">
                       {log.section || log.details || "—"}
                     </td>
-                    <td className="py-3 px-4 text-xs text-slate-600 max-w-xs truncate">
+                    <td className="py-3 px-4 text-xs text-slate-600 max-w-md whitespace-normal break-words">
                       {log.previousValue !== undefined || log.updatedValue !== undefined ? (
-                        <span>
-                          <span className="text-rose-600 line-through mr-1.5">
-                            {formatValue(log.previousValue)}
+                        typeof log.updatedValue === "object" &&
+                        log.updatedValue !== null &&
+                        !Array.isArray(log.updatedValue) ? (
+                          <div className="space-y-1">
+                            {Object.keys(log.updatedValue).map((key) => (
+                              <div key={key} className="leading-relaxed">
+                                <span className="font-semibold text-slate-700">{key}:</span>{" "}
+                                <span className="text-rose-600 line-through mr-1">
+                                  {formatValue((log.previousValue as Record<string, unknown> | undefined)?.[key])}
+                                </span>
+                                →
+                                <span className="text-emerald-700 font-medium ml-1">
+                                  {formatValue((log.updatedValue as Record<string, unknown>)[key])}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <span>
+                            <span className="text-rose-600 line-through mr-1.5">
+                              {formatValue(log.previousValue)}
+                            </span>
+                            →
+                            <span className="text-emerald-700 font-medium ml-1.5">
+                              {formatValue(log.updatedValue)}
+                            </span>
                           </span>
-                          →
-                          <span className="text-emerald-700 font-medium ml-1.5">
-                            {formatValue(log.updatedValue)}
-                          </span>
-                        </span>
+                        )
                       ) : (
                         "—"
                       )}

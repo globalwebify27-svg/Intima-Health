@@ -3,7 +3,7 @@ import { connectDB } from "@/db/connect";
 import { ClinicService } from "@/modules/clinics/service";
 import { cookies } from "next/headers";
 import { verifyJwt } from "@/lib/jwt";
-import { logAuditEvent } from "@/lib/audit";
+import { logAuditEvent, computeAuditDiff } from "@/lib/audit";
 import { UserModel } from "@/modules/auth/schema";
 
 export const dynamic = 'force-dynamic';
@@ -55,14 +55,15 @@ export async function PUT(request: Request, { params }: RouteParams) {
     const payload = token ? verifyJwt(token) : null;
     if (payload) {
       const actor = await UserModel.findById(payload.userId).select("name role").lean() as any;
+      const diff = computeAuditDiff(prev, body);
       await logAuditEvent({
         userId: payload.userId,
         userName: actor?.name || payload.name || "Admin",
         userRole: actor?.role || payload.role,
         action: "CLINIC_UPDATED",
         section: `Clinic (${(updated as any).name || id})`,
-        previousValue: prev ? { name: prev.name, status: prev.status } : null,
-        updatedValue: { name: (updated as any).name, status: (updated as any).status },
+        previousValue: diff.previousValue,
+        updatedValue: diff.updatedValue,
       });
     }
 

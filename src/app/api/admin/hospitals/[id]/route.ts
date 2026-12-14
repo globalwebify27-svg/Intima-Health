@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifyJwt } from "@/lib/jwt";
-import { recordAuditFromSession } from "@/lib/audit";
+import { recordAuditFromSession, computeAuditDiff } from "@/lib/audit";
 import { HospitalService } from "@/modules/hospitals/service";
+import { HospitalModel } from "@/modules/hospitals/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,7 @@ export async function PUT(req: Request, { params }: RouteParams) {
     const { id } = await params;
     const body = await req.json();
 
+    const prev = await HospitalModel.findById(id).lean() as any;
     const updated = await HospitalService.update(id, body);
     if (!updated) {
       return NextResponse.json(
@@ -41,9 +43,12 @@ export async function PUT(req: Request, { params }: RouteParams) {
         { status: 404 }
       );
     }
+    const diff = computeAuditDiff(prev, body);
     await recordAuditFromSession({
       action: "HOSPITAL_UPDATED",
       section: `Hospital (${(updated as any).name || id})`,
+      previousValue: diff.previousValue,
+      updatedValue: diff.updatedValue,
     });
 
     return NextResponse.json({

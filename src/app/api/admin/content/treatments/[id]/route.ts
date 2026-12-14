@@ -3,7 +3,7 @@ import { connectDB } from "@/db/connect";
 import { TreatmentModel } from "@/modules/cms/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
-import { recordAuditFromSession } from "@/lib/audit";
+import { recordAuditFromSession, computeAuditDiff } from "@/lib/audit";
 import { unlink } from "fs/promises";
 import path from "path";
 
@@ -52,11 +52,12 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     }
 
     const updated = await TreatmentModel.findByIdAndUpdate(resolvedParams.id, body, { new: true });
+    const diff = computeAuditDiff(oldItem.toObject(), body);
     await recordAuditFromSession({
       action: "TREATMENT_UPDATED",
       section: `Treatment (${updated?.title || resolvedParams.id})`,
-      previousValue: { title: oldItem.title },
-      updatedValue: { title: updated?.title },
+      previousValue: diff.previousValue,
+      updatedValue: diff.updatedValue,
     });
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {

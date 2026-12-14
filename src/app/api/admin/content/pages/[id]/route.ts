@@ -3,7 +3,7 @@ import { connectDB } from "@/db/connect";
 import { PageModel } from "@/modules/cms/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
-import { recordAuditFromSession } from "@/lib/audit";
+import { recordAuditFromSession, computeAuditDiff } from "@/lib/audit";
 
 async function isAdmin() {
   const cookieStore = await cookies();
@@ -20,11 +20,16 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     }
     const body = await req.json();
     await connectDB();
-    const updated = await PageModel.findByIdAndUpdate((await params).id, body, { new: true });
+    const { id } = await params;
+    const prev = await PageModel.findById(id).lean() as any;
+    const updated = await PageModel.findByIdAndUpdate(id, body, { new: true });
     if (!updated) return NextResponse.json({ success: false, message: "Page not found" }, { status: 404 });
+    const diff = computeAuditDiff(prev, body);
     await recordAuditFromSession({
       action: "PAGE_UPDATED",
       section: `Page (${updated.title || updated._id})`,
+      previousValue: diff.previousValue,
+      updatedValue: diff.updatedValue,
     });
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
