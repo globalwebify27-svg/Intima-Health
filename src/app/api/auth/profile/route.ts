@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { connectDB } from "@/db/connect";
 import { verifyJwt } from "@/lib/jwt";
+import { logAuditEvent } from "@/lib/audit";
 import { UserModel, hashPassword, verifyPassword } from "@/modules/auth/schema";
 
 export async function PUT(req: Request) {
@@ -45,6 +46,15 @@ export async function PUT(req: Request) {
     }
 
     await user.save();
+
+    await logAuditEvent({
+      userId: user._id.toString(),
+      userName: user.name,
+      userRole: user.role,
+      action: "PROFILE_UPDATED",
+      section: "User Profile",
+      details: newPassword ? "Updated profile / password" : "Updated profile name",
+    });
 
     return NextResponse.json({
       success: true,

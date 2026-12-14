@@ -1,5 +1,9 @@
 import { connectDB } from "@/db/connect";
 import { AuditLogModel } from "@/modules/system/schema";
+import { UserModel } from "@/modules/auth/schema";
+import { cookies } from "next/headers";
+import { verifyJwt } from "@/lib/jwt";
+import mongoose from "mongoose";
 
 export type AuditAction =
   | "THERAPIST_ASSIGNED"
@@ -47,11 +51,20 @@ export async function logAuditEvent({
 }: LogAuditOptions) {
   try {
     await connectDB();
+    let resolvedName = userName;
+    let resolvedRole = userRole;
+    if (userId && (!resolvedName || !resolvedRole) && mongoose.Types.ObjectId.isValid(userId)) {
+      const actor = await UserModel.findById(userId).select("name role").lean() as any;
+      if (actor) {
+        resolvedName = resolvedName || actor.name;
+        resolvedRole = resolvedRole || actor.role;
+      }
+    }
     const detailsString = typeof details === "object" ? JSON.stringify(details) : details;
     await AuditLogModel.create({
       userId,
-      userName,
-      userRole,
+      userName: resolvedName,
+      userRole: resolvedRole,
       action,
       section,
       previousValue,
@@ -61,5 +74,23 @@ export async function logAuditEvent({
     });
   } catch (err) {
     console.error("Failed to write audit log:", err);
+  }
+}
+
+export async function recordAuditFromSession(options: Omit<LogAuditOptions, "userId" | "userName" | "userRole">) {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
+    if (!token) return;
+    const payload = verifyJwt(token);
+    if (!payload) return;
+    await logAuditEvent({
+      userId: payload.userId,
+      userName: payload.name,
+      userRole: payload.role,
+      ...options,
+    });
+  } catch (err) {
+    console.error("Failed to record session audit log:", err);
   }
 }

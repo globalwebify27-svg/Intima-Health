@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/db/connect";
 import { UserModel, hashPassword, verifyPassword } from "@/modules/auth/schema";
 import { signJwt } from "@/lib/jwt";
+import { logAuditEvent } from "@/lib/audit";
 import { z } from "zod";
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,15 @@ export async function POST(req: Request) {
 
     const isValid = verifyPassword(password, user.passwordHash);
     if (!isValid) {
+      await logAuditEvent({
+        userId: user._id.toString(),
+        userName: user.name,
+        userRole: user.role,
+        action: "LOGIN_FAILED",
+        section: "Authentication",
+        details: `Failed login attempt for ${email}`,
+        ipAddress: req.headers.get("x-forwarded-for") || undefined,
+      });
       return NextResponse.json(
         { success: false, message: "Invalid email or password." },
         { status: 401 }
@@ -85,6 +95,16 @@ export async function POST(req: Request) {
       sameSite: "strict",
       path: "/",
       maxAge: 86400, // 1 day
+    });
+
+    await logAuditEvent({
+      userId: user._id.toString(),
+      userName: user.name,
+      userRole: user.role,
+      action: "LOGIN",
+      section: "Authentication",
+      details: `Logged in (${email})`,
+      ipAddress: req.headers.get("x-forwarded-for") || undefined,
     });
 
     return response;

@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
+import { recordAuditFromSession } from "@/lib/audit";
 
 export const dynamic = 'force-dynamic';
 
 
 export async function POST() {
   try {
+    await recordAuditFromSession({
+      action: "LOGOUT",
+      section: "Authentication",
+      details: "User logged out",
+    });
+
     const response = NextResponse.json({
       success: true,
       message: "Logged out successfully.",

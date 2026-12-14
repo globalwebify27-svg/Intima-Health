@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/db/connect";
 import { PostModel } from "@/modules/cms/schema";
 import { verifyJwt } from "@/lib/jwt";
+import { recordAuditFromSession } from "@/lib/audit";
 import { cookies } from "next/headers";
 
 export const dynamic = "force-dynamic";
@@ -36,6 +37,12 @@ export async function POST(req: Request) {
     await connectDB();
     const newPost = new PostModel(body);
     await newPost.save();
+    await recordAuditFromSession({
+      action: "BLOG_CREATED",
+      section: `Blog (${newPost.title || newPost._id})`,
+      previousValue: null,
+      updatedValue: { title: newPost.title, status: newPost.status },
+    });
     return NextResponse.json({ success: true, data: newPost });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

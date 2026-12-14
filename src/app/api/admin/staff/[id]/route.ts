@@ -4,6 +4,7 @@ import { UserModel, hashPassword } from "@/modules/auth/schema";
 import { DoctorModel } from "@/modules/doctors/schema";
 import { cookies } from "next/headers";
 import { verifyJwt } from "@/lib/jwt";
+import { recordAuditFromSession } from "@/lib/audit";
 
 interface RouteParams {
   params: Promise<{
@@ -178,6 +179,11 @@ export async function PUT(req: Request, { params }: RouteParams) {
       }
     }
 
+    await recordAuditFromSession({
+      action: "STAFF_UPDATED",
+      section: `Staff (${user.name} - ${user.role})`,
+    });
+
     return NextResponse.json({
       success: true,
       message: "Staff member updated successfully."
@@ -229,6 +235,11 @@ export async function DELETE(req: Request, { params }: RouteParams) {
 
     // Delete User credentials
     await UserModel.deleteOne({ _id: id }).exec();
+
+    await recordAuditFromSession({
+      action: "STAFF_DELETED",
+      section: `Staff (${user.name} - ${user.role})`,
+    });
 
     return NextResponse.json({
       success: true,

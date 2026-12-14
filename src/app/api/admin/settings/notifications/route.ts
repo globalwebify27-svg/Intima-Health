@@ -3,6 +3,7 @@ import { connectDB } from "@/db/connect";
 import { SettingModel } from "@/modules/system/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
+import { recordAuditFromSession } from "@/lib/audit";
 import { 
   getResolvedMailConfig, 
   resetMailTransporterCache, 
@@ -152,6 +153,12 @@ export async function PUT(req: Request) {
 
     // Invalidate cached transporter so fresh config is applied
     resetMailTransporterCache();
+
+    await recordAuditFromSession({
+      action: "SETTING_UPDATED",
+      section: "Website Settings (Notifications & SMTP)",
+      updatedValue: updates.map((u) => u.key).join(", "),
+    });
 
     const freshConfig = await getResolvedMailConfig();
 

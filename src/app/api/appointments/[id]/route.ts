@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/db/connect";
 import { AppointmentRepository } from "@/modules/appointments/repository";
 import { getAuthToken, verifyJwt } from "@/lib/jwt";
+import { recordAuditFromSession } from "@/lib/audit";
 import { UserModel } from "@/modules/auth/schema";
 
 export const dynamic = 'force-dynamic';
@@ -60,6 +61,11 @@ export async function PUT(request: Request, { params }: RouteParams) {
   const data = await response.json();
 
   if (data.success && data.data) {
+    await recordAuditFromSession({
+      action: "APPOINTMENT_RESCHEDULED",
+      section: `Appointment (${id})`,
+      updatedValue: { date: data.data.date, time: data.data.time },
+    });
     try {
       const { sendAppointmentRescheduled } = await import("@/lib/whatsapp");
       const apt = data.data;
@@ -97,6 +103,10 @@ export async function DELETE(request: Request, { params }: RouteParams) {
   const data = await response.json();
 
   if (data.success && data.data) {
+    await recordAuditFromSession({
+      action: "APPOINTMENT_CANCELLED",
+      section: `Appointment (${id})`,
+    });
     try {
       const { sendAppointmentCancelled } = await import("@/lib/whatsapp");
       const apt = data.data;
@@ -139,6 +149,11 @@ export async function PATCH(request: Request, { params }: RouteParams) {
     }
     const { AppointmentService } = await import("@/modules/appointments/service");
     const updated = await AppointmentService.updateStatus(id, body.status, "system");
+    await recordAuditFromSession({
+      action: "APPOINTMENT_STATUS_UPDATED",
+      section: `Appointment (${id})`,
+      updatedValue: { status: body.status },
+    });
     return NextResponse.json({ success: true, message: "Status updated successfully.", data: updated });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message || "Failed to update status." }, { status: 400 });

@@ -3,6 +3,7 @@ import { connectDB } from "@/db/connect";
 import { TreatmentModel } from "@/modules/cms/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
+import { recordAuditFromSession } from "@/lib/audit";
 import { unlink } from "fs/promises";
 import path from "path";
 
@@ -51,7 +52,12 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     }
 
     const updated = await TreatmentModel.findByIdAndUpdate(resolvedParams.id, body, { new: true });
-    
+    await recordAuditFromSession({
+      action: "TREATMENT_UPDATED",
+      section: `Treatment (${updated?.title || resolvedParams.id})`,
+      previousValue: { title: oldItem.title },
+      updatedValue: { title: updated?.title },
+    });
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
@@ -67,7 +73,10 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ id: s
     await connectDB();
     const deleted = await TreatmentModel.findByIdAndUpdate(resolvedParams.id, { deletedAt: new Date() }, { new: true });
     if (!deleted) return NextResponse.json({ success: false, message: "Not found" }, { status: 404 });
-    
+    await recordAuditFromSession({
+      action: "TREATMENT_DELETED",
+      section: `Treatment (${deleted.title || resolvedParams.id})`,
+    });
     return NextResponse.json({ success: true, data: deleted });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

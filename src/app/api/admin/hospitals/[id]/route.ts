@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifyJwt } from "@/lib/jwt";
+import { recordAuditFromSession } from "@/lib/audit";
 import { HospitalService } from "@/modules/hospitals/service";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,10 @@ export async function PUT(req: Request, { params }: RouteParams) {
         { status: 404 }
       );
     }
+    await recordAuditFromSession({
+      action: "HOSPITAL_UPDATED",
+      section: `Hospital (${(updated as any).name || id})`,
+    });
 
     return NextResponse.json({
       success: true,
@@ -73,6 +78,10 @@ export async function DELETE(req: Request, { params }: RouteParams) {
         { status: 404 }
       );
     }
+    await recordAuditFromSession({
+      action: "HOSPITAL_DELETED",
+      section: `Hospital (${id})`,
+    });
 
     return NextResponse.json({
       success: true,

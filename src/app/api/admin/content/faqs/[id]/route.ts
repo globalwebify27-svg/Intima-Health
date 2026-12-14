@@ -3,6 +3,7 @@ import { connectDB } from "@/db/connect";
 import { FaqModel, TreatmentModel } from "@/modules/cms/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
+import { recordAuditFromSession } from "@/lib/audit";
 
 async function isAdmin() {
   const cookieStore = await cookies();
@@ -59,6 +60,10 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
 
     const updated = await FaqModel.findByIdAndUpdate(resolvedParams.id, body, { new: true });
     if (!updated) return NextResponse.json({ success: false, message: "FAQ not found" }, { status: 404 });
+    await recordAuditFromSession({
+      action: "FAQ_UPDATED",
+      section: `FAQ (${updated.question || resolvedParams.id})`,
+    });
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

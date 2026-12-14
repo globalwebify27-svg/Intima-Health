@@ -5,12 +5,12 @@ dotenv.config();
 const ADMINS = [
   {
     name: "Deepak Kelkar",
-    email: process.env.MAIN_ADMIN_EMAIL || "deepak.kelkar@intimahealth.in",
+    email: process.env.MAIN_ADMIN_EMAIL || "deepak.kelkar@kelkarmanasclinic.com",
     password: process.env.MAIN_ADMIN_PASSWORD || "Deepak@Admin2026!",
   },
   {
     name: "Anand Kelkar",
-    email: process.env.ANAND_ADMIN_EMAIL || "anand.kelkar@intimahealth.in",
+    email: process.env.ANAND_ADMIN_EMAIL || "anand.kelkar@kelkarmanasclinic.com",
     password: process.env.ANAND_ADMIN_PASSWORD || "Anand@Admin2026!",
   },
 ];

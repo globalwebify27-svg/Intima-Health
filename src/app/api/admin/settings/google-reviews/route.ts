@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/db/connect";
 import { SettingModel } from "@/modules/system/schema";
 import { verifyJwt } from "@/lib/jwt";
+import { recordAuditFromSession } from "@/lib/audit";
 import { cookies } from "next/headers";
 
 export const dynamic = "force-dynamic";
@@ -100,6 +101,12 @@ export async function POST(request: Request) {
         { upsert: true, new: true }
       ),
     ]);
+
+    await recordAuditFromSession({
+      action: "SETTING_UPDATED",
+      section: "Website Settings (Google Reviews)",
+      updatedValue: { integrationMode: integrationMode.trim() },
+    });
 
     return NextResponse.json({
       success: true,
