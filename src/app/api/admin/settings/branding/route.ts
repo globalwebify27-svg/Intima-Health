@@ -3,6 +3,8 @@ import { connectDB } from "@/db/connect";
 import { SettingModel } from "@/modules/system/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
+import { logAuditEvent } from "@/lib/audit";
+import { UserModel } from "@/modules/auth/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -45,11 +47,23 @@ export async function PUT(req: Request) {
     }
 
     await connectDB();
+    const prevSetting = await SettingModel.findOne({ key: "site_logo" }).lean();
     await SettingModel.findOneAndUpdate(
       { key: "site_logo" },
       { value: logoUrl.trim(), category: "branding" },
       { upsert: true, new: true }
     );
+
+    const actor = await UserModel.findById(payload.userId).select("name role").lean() as any;
+    await logAuditEvent({
+      userId: payload.userId,
+      userName: actor?.name || payload.name || "Admin",
+      userRole: actor?.role || payload.role,
+      action: "SETTING_UPDATED",
+      section: "Website Settings (Branding Logo)",
+      previousValue: prevSetting?.value || "/logo.png",
+      updatedValue: logoUrl.trim(),
+    });
 
     return NextResponse.json({
       success: true,

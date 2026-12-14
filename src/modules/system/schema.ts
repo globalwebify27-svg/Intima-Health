@@ -3,20 +3,41 @@ import mongoose, { Schema } from "mongoose";
 // --- AUDIT LOG ---
 export interface IAuditLog {
   userId?: string;
-  action: string; // e.g. "Login", "Prescription Creation"
+  userName?: string;
+  userRole?: string;
+  action: string; // e.g. "SETTING_UPDATED", "BLOG_UPDATED"
+  section?: string; // e.g. "Website Settings", "Blog", "Appointment Settings"
+  previousValue?: any;
+  updatedValue?: any;
   details?: string;
   ipAddress?: string;
   createdAt?: Date;
 }
 
 const AuditLogSchema = new Schema<IAuditLog>({
-  userId: { type: String },
-  action: { type: String, required: true },
+  userId: { type: String, index: true },
+  userName: { type: String },
+  userRole: { type: String, index: true },
+  action: { type: String, required: true, index: true },
+  section: { type: String, index: true },
+  previousValue: { type: Schema.Types.Mixed },
+  updatedValue: { type: Schema.Types.Mixed },
   details: { type: String },
   ipAddress: { type: String },
 }, {
   timestamps: { createdAt: true, updatedAt: false },
 });
+
+// Protect audit records against unauthorized editing or deletion
+const blockAuditMutation = function () {
+  throw new Error("Audit logs are immutable and cannot be modified or deleted.");
+};
+AuditLogSchema.pre("updateOne", blockAuditMutation);
+AuditLogSchema.pre("updateMany", blockAuditMutation);
+AuditLogSchema.pre("findOneAndUpdate", blockAuditMutation);
+AuditLogSchema.pre("deleteOne", blockAuditMutation);
+AuditLogSchema.pre("deleteMany", blockAuditMutation);
+AuditLogSchema.pre("findOneAndDelete", blockAuditMutation);
 
 // --- NOTIFICATION ---
 export interface INotification {

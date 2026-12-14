@@ -1,7 +1,7 @@
 "use client";
 
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
-import { LayoutDashboard, Users, Building2, ShoppingBag, Settings, FileText, BarChart3, Activity, Mail, MessageSquare, UserCheck } from "lucide-react";
+import { LayoutDashboard, Users, Building2, ShoppingBag, Settings, FileText, BarChart3, Activity, Mail, MessageSquare, UserCheck, ShieldCheck } from "lucide-react";
 
 const adminLinks = [
   { title: "Overview", href: "/admin/dashboard", icon: LayoutDashboard },
@@ -16,6 +16,7 @@ const adminLinks = [
   { title: "Content", href: "/admin/content", icon: FileText },
   { title: "Reports", href: "/admin/reports", icon: BarChart3 },
   { title: "Settings & Coverage", href: "/admin/settings", icon: Settings },
+  { title: "Audit Logs", href: "/admin/audit-logs", icon: ShieldCheck },
   { title: "Newsletter", href: "/admin/newsletter", icon: Mail },
   { title: "Contact Form", href: "/admin/contact", icon: MessageSquare },
 ];
