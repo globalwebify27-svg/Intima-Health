@@ -66,6 +66,15 @@ interface PatientSummary {
   primaryTreatment: string;
   appointmentMode: "Online" | "Walk-in" | "Both" | "None";
   totalAppointments: number;
+  appointmentsSummary?: Array<{
+    _id: string;
+    date: string;
+    time?: string;
+    type?: string;
+    status?: string;
+    doctorName?: string;
+    clinicName?: string;
+  }>;
   lastAppointmentDate: string | null;
   lastAppointmentTime?: string | null;
   lastActivityAt?: string;
@@ -749,7 +758,16 @@ export default function AdminPatientsPage() {
 
                       {/* Clinic */}
                       <td className="py-3.5 px-4">
-                        {patient.registeredClinic ? (
+                        {patient.allClinics && patient.allClinics.length > 0 ? (
+                          <div className="space-y-1">
+                            {patient.allClinics.map((clinic) => (
+                              <div key={clinic._id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs font-medium text-foreground mr-1">
+                                <Building2 className="w-3 h-3 text-primary shrink-0" />
+                                <span>{clinic.name}</span>
+                              </div>
+                            ))}
+                          </div>
+                        ) : patient.registeredClinic ? (
                           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs font-medium text-foreground">
                             <Building2 className="w-3 h-3 text-primary" />
                             <span>{patient.registeredClinic.name}</span>
@@ -761,7 +779,20 @@ export default function AdminPatientsPage() {
 
                       {/* Assigned Doctor / Therapist */}
                       <td className="py-3.5 px-4">
-                        {patient.assignedDoctor ? (
+                        {patient.assignedDoctors && patient.assignedDoctors.length > 0 ? (
+                          <div className="space-y-1.5">
+                            {patient.assignedDoctors.map((doc) => (
+                              <div key={doc._id}>
+                                <div className="text-xs font-medium text-foreground">
+                                  {doc.name}
+                                </div>
+                                <div className="text-[10px] text-muted-foreground">
+                                  {doc.specialization}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        ) : patient.assignedDoctor ? (
                           <div>
                             <div className="text-xs font-medium text-foreground">
                               {patient.assignedDoctor.name}
@@ -808,7 +839,7 @@ export default function AdminPatientsPage() {
                         )}
                       </td>
 
-                      {/* Registration Date & Latest Appointment */}
+                      {/* Registration Date & All Appointments */}
                       <td className="py-3.5 px-4 text-xs text-muted-foreground">
                         <div>
                           {new Date(patient.createdAt).toLocaleDateString("en-IN", {
@@ -817,12 +848,26 @@ export default function AdminPatientsPage() {
                             year: "numeric",
                           })}
                         </div>
-                        {patient.lastAppointmentDate && (
+                        {patient.appointmentsSummary && patient.appointmentsSummary.length > 0 ? (
+                          <div className="mt-1 space-y-1">
+                            {patient.appointmentsSummary.length > 1 && (
+                              <span className="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
+                                {patient.appointmentsSummary.length} Appointments
+                              </span>
+                            )}
+                            {patient.appointmentsSummary.map((appt) => (
+                              <div key={appt._id} className="text-[11px] text-primary font-medium leading-snug">
+                                {appt.date}{appt.time ? ` • ${appt.time}` : ""}
+                                {appt.doctorName ? ` (${appt.doctorName})` : ""}
+                              </div>
+                            ))}
+                          </div>
+                        ) : patient.lastAppointmentDate ? (
                           <div className="text-[11px] text-primary font-medium mt-0.5">
                             Appt: {patient.lastAppointmentDate}
                             {patient.lastAppointmentTime ? ` • ${patient.lastAppointmentTime}` : ""}
                           </div>
-                        )}
+                        ) : null}
                       </td>
 
                       {/* Status */}
