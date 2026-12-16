@@ -61,8 +61,14 @@ export async function POST(req: Request) {
       console.log(`[Auto-Registration] Created new patient profile for +91 ${last10} (${patientName})`);
     }
 
-    // Generate 6-digit OTP
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const staticPhone = (process.env.STATIC_TEST_PHONE || "9999999999").replace(/\D/g, "").slice(-10);
+    const staticOtp = process.env.STATIC_TEST_OTP || "123456";
+    const isStaticTestPhone = staticPhone.length === 10 && last10 === staticPhone;
+
+    // Generate 6-digit OTP (or use fixed OTP for static test number)
+    const code = isStaticTestPhone
+      ? staticOtp
+      : Math.floor(100000 + Math.random() * 900000).toString();
 
     // Store in DB (expires in 5 minutes)
     await OtpModel.deleteMany({ phone: last10 });
@@ -72,8 +78,10 @@ export async function POST(req: Request) {
       expiresAt: new Date(Date.now() + 5 * 60 * 1000)
     });
 
-    // Send WhatsApp OTP via AiSensy
-    const aiSensyResponse = await sendWhatsAppOtp({ phone: last10, code });
+    // Send WhatsApp OTP via AiSensy (skip for static test number)
+    const aiSensyResponse = isStaticTestPhone
+      ? { skipped: true, reason: "static_test_phone" }
+      : await sendWhatsAppOtp({ phone: last10, code });
 
     return NextResponse.json({
       success: true,

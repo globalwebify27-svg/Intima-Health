@@ -20,14 +20,20 @@ export async function POST(req: Request) {
     const digits = phone.replace(/\D/g, "");
     const last10 = digits.slice(-10);
 
-    // Find OTP record
-    const otpRecord = await OtpModel.findOne({ phone: last10 }).exec();
-    if (!otpRecord) {
-      return NextResponse.json({ success: false, message: "Code expired or not found. Please request a new code." }, { status: 400 });
-    }
+    const staticPhone = (process.env.STATIC_TEST_PHONE || "9999999999").replace(/\D/g, "").slice(-10);
+    const staticOtp = process.env.STATIC_TEST_OTP || "123456";
+    const isStaticTestLogin = staticPhone.length === 10 && last10 === staticPhone && otp === staticOtp;
 
-    if (otpRecord.code !== otp) {
-      return NextResponse.json({ success: false, message: "Invalid verification code." }, { status: 400 });
+    // Find OTP record (bypass DB OTP check if matching static test phone & OTP)
+    const otpRecord = await OtpModel.findOne({ phone: last10 }).exec();
+    if (!isStaticTestLogin) {
+      if (!otpRecord) {
+        return NextResponse.json({ success: false, message: "Code expired or not found. Please request a new code." }, { status: 400 });
+      }
+
+      if (otpRecord.code !== otp) {
+        return NextResponse.json({ success: false, message: "Invalid verification code." }, { status: 400 });
+      }
     }
 
     // Find patient profile
@@ -46,7 +52,9 @@ export async function POST(req: Request) {
     }
 
     // Clean up OTP record
-    await OtpModel.deleteOne({ _id: otpRecord._id });
+    if (otpRecord) {
+      await OtpModel.deleteOne({ _id: otpRecord._id });
+    }
 
     // Find or create User credential record
     let user;
