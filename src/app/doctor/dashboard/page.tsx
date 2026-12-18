@@ -151,9 +151,9 @@ export default function DoctorDashboard() {
 
   const todayStr = typeof window !== "undefined" ? new Date().toLocaleDateString("en-CA") : "";
   const currentMonth = todayStr.substring(0, 7); // e.g. "2026-06"
-  // Only show today's appointments where patient has paid
+  // Show today's paid appointments or patients checked in / engaged by clinic manager
   const todayApts = appointments.filter(
-    (a) => a.date === todayStr && a.paymentStatus === "Paid"
+    (a) => a.date === todayStr && (a.paymentStatus === "Paid" || a.status === "Checked In" || a.status === "Engaged")
   );
   const completedApts = appointments.filter((a) => a.status === "Completed" && a.paymentStatus === "Paid");
   const pendingToday = todayApts.filter((a) => a.status === "Scheduled").length;
