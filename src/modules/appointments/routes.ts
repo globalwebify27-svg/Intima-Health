@@ -110,16 +110,13 @@ export async function handleGetAppointments(req: Request) {
       }
     }
 
-    // When fetching for a doctor's schedule, only show paid/confirmed appointments
-    const effectivePaymentStatus = doctorId && !paymentStatus ? "Paid" : paymentStatus;
-
     const list = await AppointmentService.getAppointments({
       doctorId,
       patientId,
       date,
       status,
       clinicId,
-      paymentStatus: effectivePaymentStatus,
+      paymentStatus,
     });
     return NextResponse.json({
       success: true,

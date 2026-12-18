@@ -857,20 +857,32 @@ export default function AdminPatientsPage() {
 
                       {/* Status */}
                       <td className="py-3.5 px-4">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                            patient.status === "Active"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-gray-100 text-gray-700"
-                          }`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              patient.status === "Active" ? "bg-emerald-500" : "bg-gray-400"
-                            }`}
-                          />
-                          {appt?.status || patient.status}
-                        </span>
+                        {(() => {
+                          const displayStatus = appt?.status || patient.status;
+                          let badgeClass = "bg-gray-100 text-gray-700";
+                          let dotClass = "bg-gray-400";
+                          if (displayStatus === "Cancelled") {
+                            badgeClass = "bg-red-600 text-white";
+                            dotClass = "bg-white";
+                          } else if (displayStatus === "Engaged") {
+                            badgeClass = "bg-orange-500 text-white";
+                            dotClass = "bg-white";
+                          } else if (displayStatus === "Completed" || displayStatus === "Checked Out") {
+                            badgeClass = "bg-emerald-600 text-white";
+                            dotClass = "bg-white";
+                          } else if (displayStatus === "Active" || displayStatus === "Scheduled" || displayStatus === "Checked In") {
+                            badgeClass = "bg-emerald-100 text-emerald-800";
+                            dotClass = "bg-emerald-500";
+                          }
+                          return (
+                            <span
+                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClass}`}
+                            >
+                              <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
+                              {displayStatus}
+                            </span>
+                          );
+                        })()}
                       </td>
 
                       {/* Action */}
