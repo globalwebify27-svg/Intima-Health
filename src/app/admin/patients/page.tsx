@@ -73,7 +73,9 @@ interface PatientSummary {
     type?: string;
     status?: string;
     doctorName?: string;
+    doctorSpecialization?: string;
     clinicName?: string;
+    treatment?: string;
   }>;
   lastAppointmentDate: string | null;
   lastAppointmentTime?: string | null;
@@ -706,7 +708,7 @@ export default function AdminPatientsPage() {
                   </td>
                 </tr>
               ) : (
-                filteredPatients.map((patient) => {
+                filteredPatients.flatMap((patient) => {
                   const initials = patient.name
                     .split(" ")
                     .map((n) => n[0])
@@ -714,9 +716,21 @@ export default function AdminPatientsPage() {
                     .join("")
                     .toUpperCase();
 
-                  return (
+                  const rows =
+                    patient.appointmentsSummary && patient.appointmentsSummary.length > 0
+                      ? patient.appointmentsSummary
+                      : [null];
+
+                  return rows.map((appt, idx) => {
+                    const clinicDisplay = appt?.clinicName || patient.registeredClinic?.name || "";
+                    const doctorDisplay = appt?.doctorName || patient.assignedDoctor?.name || "";
+                    const doctorSpecDisplay = appt?.doctorSpecialization || patient.assignedDoctor?.specialization || "";
+                    const treatmentDisplay = appt?.treatment || patient.primaryTreatment || "General Consultation";
+                    const modeDisplay = appt?.type || patient.appointmentMode;
+
+                    return (
                     <tr
-                      key={patient._id}
+                      key={appt ? `${patient._id}-${appt._id || idx}` : patient._id}
                       onClick={() => viewPatientProfile(patient._id)}
                       className="hover:bg-muted/30 transition-colors cursor-pointer group"
                     >
@@ -758,19 +772,10 @@ export default function AdminPatientsPage() {
 
                       {/* Clinic */}
                       <td className="py-3.5 px-4">
-                        {patient.allClinics && patient.allClinics.length > 0 ? (
-                          <div className="space-y-1">
-                            {patient.allClinics.map((clinic) => (
-                              <div key={clinic._id} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs font-medium text-foreground mr-1">
-                                <Building2 className="w-3 h-3 text-primary shrink-0" />
-                                <span>{clinic.name}</span>
-                              </div>
-                            ))}
-                          </div>
-                        ) : patient.registeredClinic ? (
+                        {clinicDisplay ? (
                           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted/60 text-xs font-medium text-foreground">
-                            <Building2 className="w-3 h-3 text-primary" />
-                            <span>{patient.registeredClinic.name}</span>
+                            <Building2 className="w-3 h-3 text-primary shrink-0" />
+                            <span>{clinicDisplay}</span>
                           </div>
                         ) : (
                           <span className="text-xs text-muted-foreground italic">Central / All Clinics</span>
@@ -779,27 +784,16 @@ export default function AdminPatientsPage() {
 
                       {/* Assigned Doctor / Therapist */}
                       <td className="py-3.5 px-4">
-                        {patient.assignedDoctors && patient.assignedDoctors.length > 0 ? (
-                          <div className="space-y-1.5">
-                            {patient.assignedDoctors.map((doc) => (
-                              <div key={doc._id}>
-                                <div className="text-xs font-medium text-foreground">
-                                  {doc.name}
-                                </div>
-                                <div className="text-[10px] text-muted-foreground">
-                                  {doc.specialization}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        ) : patient.assignedDoctor ? (
+                        {doctorDisplay && doctorDisplay !== "Unassigned" ? (
                           <div>
                             <div className="text-xs font-medium text-foreground">
-                              {patient.assignedDoctor.name}
+                              {doctorDisplay}
                             </div>
-                            <div className="text-[10px] text-muted-foreground">
-                              {patient.assignedDoctor.specialization}
-                            </div>
+                            {doctorSpecDisplay && (
+                              <div className="text-[10px] text-muted-foreground">
+                                {doctorSpecDisplay}
+                              </div>
+                            )}
                           </div>
                         ) : patient.assignedTherapist ? (
                           <div>
@@ -816,21 +810,21 @@ export default function AdminPatientsPage() {
                       {/* Treatment */}
                       <td className="py-3.5 px-4">
                         <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-purple-50 text-purple-900 border border-purple-200 text-xs font-medium max-w-[170px] truncate">
-                          {patient.primaryTreatment}
+                          {treatmentDisplay}
                         </div>
                       </td>
 
                       {/* Appointment Mode */}
                       <td className="py-3.5 px-4">
-                        {patient.appointmentMode === "Online" ? (
+                        {modeDisplay === "Online" ? (
                           <Badge variant="outline" className="text-[11px] bg-blue-50 text-blue-700 border-blue-200 gap-1 font-semibold">
                             <Video className="w-3 h-3" /> Online
                           </Badge>
-                        ) : patient.appointmentMode === "Walk-in" ? (
+                        ) : modeDisplay === "Walk-in" ? (
                           <Badge variant="outline" className="text-[11px] bg-amber-50 text-amber-800 border-amber-200 gap-1 font-semibold">
                             <Building2 className="w-3 h-3" /> Walk-in
                           </Badge>
-                        ) : patient.appointmentMode === "Both" ? (
+                        ) : modeDisplay === "Both" ? (
                           <Badge variant="outline" className="text-[11px] bg-purple-50 text-purple-700 border-purple-200 gap-1 font-semibold">
                             Hybrid
                           </Badge>
@@ -839,8 +833,8 @@ export default function AdminPatientsPage() {
                         )}
                       </td>
 
-                      {/* Registration Date & All Appointments */}
-                      <td className="py-3.5 px-4 text-xs text-muted-foreground">
+                      {/* Registration Date & Appointment */}
+                      <td className="py-3.5 px-4 text-xs text-muted-foreground whitespace-nowrap">
                         <div>
                           {new Date(patient.createdAt).toLocaleDateString("en-IN", {
                             day: "numeric",
@@ -848,19 +842,10 @@ export default function AdminPatientsPage() {
                             year: "numeric",
                           })}
                         </div>
-                        {patient.appointmentsSummary && patient.appointmentsSummary.length > 0 ? (
-                          <div className="mt-1 space-y-1">
-                            {patient.appointmentsSummary.length > 1 && (
-                              <span className="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
-                                {patient.appointmentsSummary.length} Appointments
-                              </span>
-                            )}
-                            {patient.appointmentsSummary.map((appt) => (
-                              <div key={appt._id} className="text-[11px] text-primary font-medium leading-snug">
-                                {appt.date}{appt.time ? ` • ${appt.time}` : ""}
-                                {appt.doctorName ? ` (${appt.doctorName})` : ""}
-                              </div>
-                            ))}
+                        {appt ? (
+                          <div className="text-[11px] text-primary font-medium mt-0.5">
+                            Appt: {appt.date}
+                            {appt.time ? ` • ${appt.time}` : ""}
                           </div>
                         ) : patient.lastAppointmentDate ? (
                           <div className="text-[11px] text-primary font-medium mt-0.5">
@@ -884,7 +869,7 @@ export default function AdminPatientsPage() {
                               patient.status === "Active" ? "bg-emerald-500" : "bg-gray-400"
                             }`}
                           />
-                          {patient.status}
+                          {appt?.status || patient.status}
                         </span>
                       </td>
 
@@ -905,6 +890,7 @@ export default function AdminPatientsPage() {
                       </td>
                     </tr>
                   );
+                  });
                 })
               )}
             </tbody>

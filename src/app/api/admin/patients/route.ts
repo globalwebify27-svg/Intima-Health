@@ -192,15 +192,20 @@ export async function GET(req: Request) {
         primaryTreatment: Array.from(patientTreatments)[0] || "General Consultation",
         appointmentMode: appointmentModeSummary,
         totalAppointments: patientApps.length + patientTherapies.length,
-        appointmentsSummary: patientApps.map((a: any) => ({
-          _id: a._id?.toString(),
-          date: a.date,
-          time: a.time,
-          type: a.type,
-          status: a.status,
-          doctorName: a.doctorId ? doctorMap.get(a.doctorId.toString())?.name || "Doctor" : "Unassigned",
-          clinicName: a.clinicId ? clinicMap.get(a.clinicId.toString())?.name || "" : "",
-        })),
+        appointmentsSummary: patientApps.map((a: any) => {
+          const doc = a.doctorId ? doctorMap.get(a.doctorId.toString()) : null;
+          return {
+            _id: a._id?.toString(),
+            date: a.date,
+            time: a.time,
+            type: a.type,
+            status: a.status,
+            doctorName: doc?.name || "Unassigned",
+            doctorSpecialization: doc?.specialization || "",
+            clinicName: a.clinicId ? clinicMap.get(a.clinicId.toString())?.name || "" : "",
+            treatment: a.serviceName || (a.type ? `${a.type} Consultation` : "General Consultation"),
+          };
+        }),
         lastAppointmentDate,
         lastAppointmentTime: latestApp?.time || null,
         lastAppointmentStatus: latestApp?.status || null,
