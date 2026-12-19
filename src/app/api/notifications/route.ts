@@ -1,6 +1,7 @@
 import { NextResponse, after } from "next/server";
 import { connectDB } from "@/db/connect";
 import { NotificationModel } from "@/modules/system/schema";
+import { DoctorModel } from "@/modules/doctors/schema";
 import { verifyJwt } from "@/lib/jwt";
 import { cookies } from "next/headers";
 import { AppointmentNotificationService } from "@/modules/notifications/service";
@@ -43,6 +44,13 @@ export async function GET(req: Request) {
       payload.doctorId,
       payload.therapistId,
     ].filter(Boolean);
+
+    if (payload.role === "DOCTOR" && !payload.doctorId && payload.email) {
+      const doctorDoc = await DoctorModel.findOne({ email: payload.email }).select("_id").lean() as any;
+      if (doctorDoc?._id) {
+        recipientIds.push(doctorDoc._id.toString());
+      }
+    }
 
     const notifications = await NotificationModel.find({
       recipientId: { $in: recipientIds },
@@ -92,6 +100,13 @@ export async function PATCH(req: Request) {
       payload.doctorId,
       payload.therapistId,
     ].filter(Boolean);
+
+    if (payload.role === "DOCTOR" && !payload.doctorId && payload.email) {
+      const doctorDoc = await DoctorModel.findOne({ email: payload.email }).select("_id").lean() as any;
+      if (doctorDoc?._id) {
+        recipientIds.push(doctorDoc._id.toString());
+      }
+    }
 
     if (body.all) {
       await NotificationModel.updateMany(

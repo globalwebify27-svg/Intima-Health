@@ -335,6 +335,32 @@ export class AppointmentService {
       console.error("[Appointments] Automated notification scheduling error:", err);
     });
 
+    // Create immediate in-app notification for the Doctor
+    try {
+      if ((created as any).doctorId) {
+        const { NotificationModel } = await import("@/modules/system/schema");
+        const { PatientModel } = await import("@/modules/patients/schema");
+        const patientDoc = await PatientModel.findById((created as any).patientId).select("name").lean() as any;
+        const patientName = patientDoc?.name || "A patient";
+        await NotificationModel.create({
+          recipientId: String((created as any).doctorId),
+          recipientType: "DOCTOR",
+          channel: "Push",
+          title: "New Appointment Booked",
+          message: `${patientName} booked a ${(created as any).type || "Consultation"} appointment on ${(created as any).date} at ${(created as any).time}.`,
+          status: "Sent",
+          read: false,
+          metadata: {
+            appointmentId: String((created as any)._id),
+            date: (created as any).date,
+            time: (created as any).time,
+          },
+        });
+      }
+    } catch (notifErr: any) {
+      console.error("[AppointmentService] Failed to create doctor in-app notification:", notifErr.message);
+    }
+
     return created;
   }
 

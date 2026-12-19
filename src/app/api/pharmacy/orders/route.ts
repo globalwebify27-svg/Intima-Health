@@ -115,7 +115,7 @@ export async function POST(request: Request) {
       // Check if an order request was already placed for this consultation
       const existingOrder = await OrderModel.findOne({
         consultationId,
-        status: { $nin: ["Cancelled", "CANCELLED"] },
+        status: { $nin: ["Cancelled", "CANCELLED", "Delivered", "Dispensed"] },
         deletedAt: null
       }).exec();
 
@@ -465,7 +465,7 @@ export async function POST(request: Request) {
     if (consultationId && isCounterDispense) {
       const existingOrder = await OrderModel.findOne({
         consultationId,
-        status: { $nin: ["Cancelled", "CANCELLED"] },
+        status: { $nin: ["Cancelled", "CANCELLED", "Delivered", "Dispensed"] },
         deletedAt: null
       }).exec();
 
